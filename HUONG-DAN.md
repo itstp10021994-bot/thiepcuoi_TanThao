@@ -32,11 +32,8 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 - Nên nén ảnh dưới ~1MB/ảnh (dùng tinypng.com hoặc squoosh.app) để khách mở nhanh.
 
 ## 4. Gửi cho khách
-- Link chung: `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/`
-- Link ghi tên riêng từng khách: mở trang
-  **https://itstp10021994-bot.github.io/thiepcuoi_TanThao/tao-link.html**,
-  nhập danh sách tên (mỗi dòng 1 người) → **Tạo link** → sao chép gửi Zalo/Messenger.
-  Thiệp sẽ hiện "Kính gửi: *tên khách*".
+Tất cả khách dùng chung **1 link**: `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/`
+Thiệp hiển thị "Kính gửi: Quý khách cùng gia đình" (sửa câu này ở `khachMacDinh` trong `noi-dung.js`).
 
 ## 5. Xác nhận tham dự (tùy chọn)
 Tạo 1 Google Form (Họ tên, Số người, Có tham dự không, Lời chúc) → **Gửi** → biểu tượng 🔗 → sao chép link → dán vào `linkXacNhan` trong `noi-dung.js`. Câu trả lời xem trong Google Form.

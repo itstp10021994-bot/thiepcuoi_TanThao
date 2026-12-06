@@ -8,9 +8,8 @@
   var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#eadad3"/><text x="50%" y="50%" fill="#a58c84" font-family="sans-serif" font-size="30" text-anchor="middle">Chưa có ảnh</text></svg>');
   function setImg(img, src) { img.onerror = function () { img.onerror = null; img.src = PH; }; img.src = src || PH; }
 
-  // Tên khách mời từ link: ?to=Tên
-  var params = new URLSearchParams(location.search);
-  var guest = (params.get('to') || T.khachMacDinh || 'Quý khách').trim();
+  // Lời gọi khách chung cho tất cả mọi người
+  var guest = T.khachMacDinh || 'Quý khách';
   $('#guestName').textContent = guest;
   $('#guestName2').textContent = guest;
 

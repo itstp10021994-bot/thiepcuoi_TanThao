@@ -16,8 +16,8 @@ window.THIEP = {
 
   // Lời mời
   loiMoi: "Trân trọng kính mời đến dự buổi tiệc chung vui cùng gia đình chúng tôi",
-  // Tên khách mặc định khi link không có ?to=...
-  khachMacDinh: "Quý khách",
+  // Lời gọi khách (dùng chung cho tất cả khách mời)
+  khachMacDinh: "Quý khách cùng gia đình",
 
   // Thông tin gia đình
   nhaTrai: {
