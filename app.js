@@ -73,13 +73,36 @@
   if (T.dienThoai) $('#phoneBtn').href = 'tel:' + T.dienThoai; else $('#phoneBtn').style.display = 'none';
 
   // Album: tự đọc ảnh trong thư mục anh/album trên GitHub
-  var photos = [];
-  function renderGallery(list) {
-    photos = list;
-    $('#gallery').innerHTML = list.length
-      ? list.map(function (src, i) { return '<img loading="lazy" src="' + esc(src) + '" data-i="' + i + '" alt="Ảnh cưới ' + (i + 1) + '">'; }).join('')
-      : '<p class="empty">Album đang được cập nhật…</p>';
+  var photos = [], idx = 0, timer;
+  function layout() {
+    var n = photos.length;
+    document.querySelectorAll('#gallery .slide').forEach(function (el, i) {
+      var d = i - idx;
+      if (d > n / 2) d -= n; if (d < -n / 2) d += n;   // vòng tròn
+      var a = Math.abs(d);
+      el.style.transform = 'translateX(' + (d * 62) + '%) scale(' + (a ? .78 : 1) + ')';
+      el.style.zIndex = 10 - a;
+      el.style.opacity = a > 2 ? 0 : 1;
+      el.style.filter = a ? 'brightness(.65)' : 'none';
+      el.style.pointerEvents = a > 1 ? 'none' : 'auto';
+    });
+    $('#carCount').textContent = n ? (idx + 1) + ' / ' + n : '';
   }
+  function go(i) { if (!photos.length) return; idx = (i + photos.length) % photos.length; layout(); restart(); }
+  function restart() { clearInterval(timer); if (photos.length > 1) timer = setInterval(function () { go(idx + 1); }, 4000); }
+  function renderGallery(list) {
+    photos = list; idx = 0;
+    $('#gallery').innerHTML = list.length
+      ? list.map(function (src, i) { return '<div class="slide" data-i="' + i + '"><img loading="lazy" src="' + esc(src) + '" alt="Ảnh cưới ' + (i + 1) + '"></div>'; }).join('')
+      : '<p class="empty">Album đang được cập nhật…</p>';
+    if (!list.length) { $('#gallery').style.height = 'auto'; document.querySelector('.car-nav').style.display = 'none'; }
+    layout(); restart();
+  }
+  $('#carPrev').addEventListener('click', function () { go(idx - 1); });
+  $('#carNext').addEventListener('click', function () { go(idx + 1); });
+  var gx = 0;
+  $('#gallery').addEventListener('touchstart', function (e) { gx = e.touches[0].clientX; }, { passive: true });
+  $('#gallery').addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - gx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); });
   function loadAlbum() {
     var g = T.github || {};
     var key = 'album-cache';
@@ -103,16 +126,19 @@
 
   // Xem ảnh lớn
   var lb = $('#lightbox'), cur = 0;
-  function show(i) { cur = (i + photos.length) % photos.length; $('#lbImg').src = photos[cur]; lb.hidden = false; }
-  $('#gallery').addEventListener('click', function (e) { if (e.target.dataset.i) show(+e.target.dataset.i); });
+  function show(i) { clearInterval(timer); cur = (i + photos.length) % photos.length; $('#lbImg').src = photos[cur]; lb.hidden = false; }
+  $('#gallery').addEventListener('click', function (e) {
+    var sl = e.target.closest('.slide'); if (!sl) return;
+    var i = +sl.dataset.i; if (i === idx) show(i); else go(i);
+  });
   lb.addEventListener('click', function (e) {
     if (e.target.classList.contains('lb-prev')) show(cur - 1);
     else if (e.target.classList.contains('lb-next')) show(cur + 1);
-    else if (e.target !== $('#lbImg')) lb.hidden = true;
+    else if (e.target !== $('#lbImg')) { lb.hidden = true; restart(); }
   });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) return;
-    if (e.key === 'Escape') lb.hidden = true;
+    if (e.key === 'Escape') { lb.hidden = true; restart(); }
     if (e.key === 'ArrowLeft') show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
   });

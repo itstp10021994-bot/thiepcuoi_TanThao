@@ -10,7 +10,7 @@
 <meta property="og:image" content="anh/bia.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Noto+Serif:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="noi-dung.js"></script>
 </head>
@@ -40,6 +40,7 @@
 
   <!-- Lời mời -->
   <section class="sec invite">
+    <h2 class="title-box">Thư mời</h2>
     <p class="small-caps">Trân trọng báo tin lễ thành hôn của</p>
     <div class="families">
       <div class="fam">
@@ -67,7 +68,7 @@
 
   <!-- Đếm ngược -->
   <section class="sec countdown-sec">
-    <h2 class="script">Đếm ngược ngày vui</h2>
+    <h2 class="title-box">Đếm ngược ngày vui</h2>
     <div class="countdown" id="countdown">
       <div><b id="cd-d">0</b><span>Ngày</span></div>
       <div><b id="cd-h">0</b><span>Giờ</span></div>
@@ -78,26 +79,28 @@
 
   <!-- Sự kiện -->
   <section class="sec">
-    <h2 class="script">Sự kiện cưới</h2>
+    <h2 class="title-box">Thông tin tiệc cưới</h2>
     <div class="events" id="events"></div>
   </section>
 
   <!-- Album -->
   <section class="sec" id="albumSec">
-    <h2 class="script">Album ảnh cưới</h2>
+    <h2 class="title-box">Album ảnh</h2>
     <p class="muted" id="loiNhan" data-k="loiNhan"></p>
-    <div class="gallery" id="gallery"></div>
+    <div class="carousel" id="gallery"></div>
+    <div class="car-nav"><button class="car-btn" id="carPrev" aria-label="Ảnh trước">‹</button><span id="carCount"></span><button class="car-btn" id="carNext" aria-label="Ảnh sau">›</button></div>
   </section>
 
   <!-- Mừng cưới -->
   <section class="sec" id="giftSec">
-    <h2 class="script">Hộp mừng cưới</h2>
+    <h2 class="title-box">Hộp mừng cưới</h2>
     <div class="gifts" id="gifts"></div>
   </section>
 
   <!-- Xác nhận -->
   <section class="sec rsvp">
-    <h2 class="script">Rất hân hạnh được đón tiếp!</h2>
+    <h2 class="title-box">Xác nhận tham dự</h2>
+    <p class="invite-text">Rất hân hạnh được đón tiếp!</p>
     <div class="rsvp-btns">
       <a class="btn" id="rsvpBtn" target="_blank" rel="noopener">Xác nhận tham dự</a>
       <a class="btn outline" id="phoneBtn">Gọi điện liên hệ</a>
