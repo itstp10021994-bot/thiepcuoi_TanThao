@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp cưới</title>
+<meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng mình">
+<meta property="og:title" content="Thiệp mời cưới">
+<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng mình">
+<meta property="og:image" content="anh/bia.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="noi-dung.js"></script>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- Màn mở thiệp -->
+<div id="cover" class="cover">
+  <div class="cover-card">
+    <p class="small-caps">Thiệp mời cưới</p>
+    <h1 class="script"><span data-k="chuRe"></span> <span class="amp">&amp;</span> <span data-k="coDau"></span></h1>
+    <p class="to-label">Kính gửi</p>
+    <p class="guest" id="guestName"></p>
+    <button id="openBtn" class="btn">Mở thiệp</button>
+  </div>
+</div>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay">
+      <p class="small-caps light">Save the date</p>
+      <h1 class="script big"><span data-k="chuRe"></span> <span class="amp">&amp;</span> <span data-k="coDau"></span></h1>
+      <p class="hero-date" id="heroDate"></p>
+    </div>
+  </section>
+
+  <!-- Lời mời -->
+  <section class="sec invite">
+    <p class="small-caps">Trân trọng báo tin lễ thành hôn của</p>
+    <div class="families">
+      <div class="fam">
+        <h3>Nhà trai</h3>
+        <p data-k="nhaTrai.bo"></p><p data-k="nhaTrai.me"></p>
+        <p class="muted" data-k="nhaTrai.diaChi"></p>
+      </div>
+      <div class="fam">
+        <h3>Nhà gái</h3>
+        <p data-k="nhaGai.bo"></p><p data-k="nhaGai.me"></p>
+        <p class="muted" data-k="nhaGai.diaChi"></p>
+      </div>
+    </div>
+
+    <div class="couple">
+      <figure><img class="avatar" data-img="anhChuRe" alt="Chú rể"><figcaption><span class="role">Chú rể</span><span class="script name" data-k="hoTenChuRe"></span></figcaption></figure>
+      <div class="heart">❤</div>
+      <figure><img class="avatar" data-img="anhCoDau" alt="Cô dâu"><figcaption><span class="role">Cô dâu</span><span class="script name" data-k="hoTenCoDau"></span></figcaption></figure>
+    </div>
+
+    <p class="invite-text"><span data-k="loiMoi"></span></p>
+    <p class="guest big-guest" id="guestName2"></p>
+    <p class="muted" data-k="ngayAmLich"></p>
+  </section>
+
+  <!-- Đếm ngược -->
+  <section class="sec countdown-sec">
+    <h2 class="script">Đếm ngược ngày vui</h2>
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">0</b><span>Ngày</span></div>
+      <div><b id="cd-h">0</b><span>Giờ</span></div>
+      <div><b id="cd-m">0</b><span>Phút</span></div>
+      <div><b id="cd-s">0</b><span>Giây</span></div>
+    </div>
+  </section>
+
+  <!-- Sự kiện -->
+  <section class="sec">
+    <h2 class="script">Sự kiện cưới</h2>
+    <div class="events" id="events"></div>
+  </section>
+
+  <!-- Album -->
+  <section class="sec" id="albumSec">
+    <h2 class="script">Album ảnh cưới</h2>
+    <p class="muted" id="loiNhan" data-k="loiNhan"></p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- Mừng cưới -->
+  <section class="sec" id="giftSec">
+    <h2 class="script">Hộp mừng cưới</h2>
+    <div class="gifts" id="gifts"></div>
+  </section>
+
+  <!-- Xác nhận -->
+  <section class="sec rsvp">
+    <h2 class="script">Rất hân hạnh được đón tiếp!</h2>
+    <div class="rsvp-btns">
+      <a class="btn" id="rsvpBtn" target="_blank" rel="noopener">Xác nhận tham dự</a>
+      <a class="btn outline" id="phoneBtn">Gọi điện liên hệ</a>
+    </div>
+    <p class="thanks script">Thank you!</p>
+  </section>
+</main>
+
+<!-- Xem ảnh lớn -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" aria-label="Đóng">✕</button>
+  <button class="lb-prev" aria-label="Ảnh trước">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" aria-label="Ảnh sau">›</button>
+</div>
+
+<button id="musicBtn" class="music" hidden aria-label="Bật/tắt nhạc">♫</button>
+<audio id="bgm" loop></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

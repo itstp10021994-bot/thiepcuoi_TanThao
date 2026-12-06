@@ -1,0 +1,160 @@
+(function () {
+  var T = window.THIEP || {};
+  var $ = function (s) { return document.querySelector(s); };
+  var get = function (path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, T) || ''; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+
+  // Ảnh giữ chỗ khi chưa tải ảnh lên
+  var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#eadad3"/><text x="50%" y="50%" fill="#a58c84" font-family="sans-serif" font-size="30" text-anchor="middle">Chưa có ảnh</text></svg>');
+  function setImg(img, src) { img.onerror = function () { img.onerror = null; img.src = PH; }; img.src = src || PH; }
+
+  // Tên khách mời từ link: ?to=Tên
+  var params = new URLSearchParams(location.search);
+  var guest = (params.get('to') || T.khachMacDinh || 'Quý khách').trim();
+  $('#guestName').textContent = guest;
+  $('#guestName2').textContent = guest;
+
+  // Điền chữ
+  document.querySelectorAll('[data-k]').forEach(function (el) {
+    var v = get(el.getAttribute('data-k'));
+    if (v) el.textContent = v; else if (el.tagName === 'P') el.style.display = 'none';
+  });
+  document.querySelectorAll('[data-img]').forEach(function (el) { setImg(el, get(el.getAttribute('data-img'))); });
+  document.title = 'Thiệp cưới ' + (T.chuRe || '') + ' & ' + (T.coDau || '');
+
+  // Ảnh bìa
+  var bg = new Image();
+  bg.onload = function () { $('#hero').style.backgroundImage = 'url("' + T.anhBia + '")'; };
+  if (T.anhBia) bg.src = T.anhBia;
+
+  // Ngày
+  var wedding = new Date(T.ngayCuoi);
+  function fmt(d) { return ('0' + d.getDate()).slice(-2) + ' . ' + ('0' + (d.getMonth() + 1)).slice(-2) + ' . ' + d.getFullYear(); }
+  if (!isNaN(wedding)) $('#heroDate').textContent = fmt(wedding);
+
+  // Đếm ngược
+  function tick() {
+    var diff = Math.max(0, wedding - new Date());
+    $('#cd-d').textContent = Math.floor(diff / 864e5);
+    $('#cd-h').textContent = Math.floor(diff / 36e5) % 24;
+    $('#cd-m').textContent = Math.floor(diff / 6e4) % 60;
+    $('#cd-s').textContent = Math.floor(diff / 1e3) % 60;
+  }
+  if (!isNaN(wedding)) { tick(); setInterval(tick, 1000); }
+
+  // Sự kiện
+  var thu = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  $('#events').innerHTML = (T.suKien || []).map(function (e) {
+    var d = new Date(e.ngay + 'T00:00');
+    var day = isNaN(d) ? esc(e.ngay) : thu[d.getDay()] + ', ' + fmt(d).replace(/ /g, '');
+    return '<div class="event reveal"><h3>' + esc(e.ten) + '</h3>' +
+      '<div class="time">' + esc(e.gio) + '</div><div>' + day + '</div>' +
+      '<p class="place">' + esc(e.diaDiem) + '</p><p class="muted">' + esc(e.diaChi) + '</p>' +
+      (e.banDo ? '<a class="btn outline" target="_blank" rel="noopener" href="' + esc(e.banDo) + '">Xem bản đồ</a>' : '') + '</div>';
+  }).join('');
+
+  // Mừng cưới
+  var gifts = (T.mungCuoi || []).filter(function (g) { return g && g.soTK; });
+  if (!gifts.length) $('#giftSec').style.display = 'none';
+  $('#gifts').innerHTML = gifts.map(function (g, i) {
+    return '<div class="gift reveal"><h3>' + esc(g.ten) + '</h3>' +
+      (g.qr ? '<img data-qr="' + i + '" alt="Mã QR">' : '') +
+      '<p>' + esc(g.nganHang) + '</p><p class="acc">' + esc(g.soTK) + '</p><p class="muted">' + esc(g.chuTK) + '</p>' +
+      '<button class="btn outline copy" data-copy="' + esc(g.soTK) + '">Sao chép số TK</button></div>';
+  }).join('');
+  document.querySelectorAll('[data-qr]').forEach(function (img) { setImg(img, gifts[img.getAttribute('data-qr')].qr); });
+  $('#gifts').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-copy]'); if (!b) return;
+    var done = function () { b.textContent = 'Đã sao chép ✓'; setTimeout(function () { b.textContent = 'Sao chép số TK'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done); else done();
+  });
+
+  // Xác nhận / điện thoại
+  if (T.linkXacNhan) $('#rsvpBtn').href = T.linkXacNhan; else $('#rsvpBtn').style.display = 'none';
+  if (T.dienThoai) $('#phoneBtn').href = 'tel:' + T.dienThoai; else $('#phoneBtn').style.display = 'none';
+
+  // Album: tự đọc ảnh trong thư mục anh/album trên GitHub
+  var photos = [];
+  function renderGallery(list) {
+    photos = list;
+    $('#gallery').innerHTML = list.length
+      ? list.map(function (src, i) { return '<img loading="lazy" src="' + esc(src) + '" data-i="' + i + '" alt="Ảnh cưới ' + (i + 1) + '">'; }).join('')
+      : '<p class="empty">Album đang được cập nhật…</p>';
+  }
+  function loadAlbum() {
+    var g = T.github || {};
+    var key = 'album-cache';
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && Date.now() - c.t < 5 * 60e3) return renderGallery(c.list);
+    } catch (e) {}
+    if (!g.chuKho || !g.tenKho) return renderGallery(T.album || []);
+    fetch('https://api.github.com/repos/' + g.chuKho + '/' + g.tenKho + '/contents/anh/album?ref=' + (g.nhanh || 'main'))
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (files) {
+        var list = files.filter(function (f) { return f.type === 'file' && /\.(jpe?g|png|webp|gif)$/i.test(f.name); })
+          .sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); })
+          .map(function (f) { return 'anh/album/' + encodeURIComponent(f.name); });
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), list: list })); } catch (e) {}
+        renderGallery(list);
+      })
+      .catch(function () { renderGallery(T.album || []); });
+  }
+  loadAlbum();
+
+  // Xem ảnh lớn
+  var lb = $('#lightbox'), cur = 0;
+  function show(i) { cur = (i + photos.length) % photos.length; $('#lbImg').src = photos[cur]; lb.hidden = false; }
+  $('#gallery').addEventListener('click', function (e) { if (e.target.dataset.i) show(+e.target.dataset.i); });
+  lb.addEventListener('click', function (e) {
+    if (e.target.classList.contains('lb-prev')) show(cur - 1);
+    else if (e.target.classList.contains('lb-next')) show(cur + 1);
+    else if (e.target !== $('#lbImg')) lb.hidden = true;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lb.hidden = true;
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  var sx = 0;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+
+  // Nhạc
+  var audio = $('#bgm'), mbtn = $('#musicBtn');
+  if (T.nhacNen) { audio.src = T.nhacNen; mbtn.hidden = false; }
+  function play() { audio.play().then(function () { mbtn.classList.add('playing'); }).catch(function () {}); }
+  mbtn.addEventListener('click', function () { if (audio.paused) play(); else { audio.pause(); mbtn.classList.remove('playing'); } });
+
+  // Mở thiệp
+  document.body.classList.add('locked');
+  $('#openBtn').addEventListener('click', function () {
+    $('#cover').classList.add('hide');
+    document.body.classList.remove('locked');
+    if (T.nhacNen) play();
+    petals();
+  });
+
+  // Hiệu ứng hiện dần
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
+  }, { threshold: .15 }) : null;
+  document.querySelectorAll('.sec, .reveal').forEach(function (el) { el.classList.add('reveal'); io ? io.observe(el) : el.classList.add('show'); });
+
+  // Cánh hoa rơi
+  function petals() {
+    var box = $('#petals'), n = 0;
+    var t = setInterval(function () {
+      if (++n > 40) return clearInterval(t);
+      var p = document.createElement('span');
+      p.className = 'petal'; p.textContent = Math.random() > .5 ? '❀' : '❤';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = 10 + Math.random() * 14 + 'px';
+      p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+      p.style.animationDuration = 6 + Math.random() * 6 + 's';
+      box.appendChild(p);
+      setTimeout(function () { p.remove(); }, 13000);
+    }, 300);
+  }
+})();

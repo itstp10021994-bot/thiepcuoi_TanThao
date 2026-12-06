@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link mời khách</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;color:#4a3b3b;background:#fdf8f4}
+h1{color:#b5485d}textarea{width:100%;height:180px;padding:.6rem;font:inherit;border:1px solid #d9c3b8;border-radius:8px}
+button{background:#b5485d;color:#fff;border:0;padding:.6rem 1.4rem;border-radius:999px;font:inherit;cursor:pointer;margin:.6rem 0}
+.row{background:#fff;border:1px solid #ecd9c6;border-radius:8px;padding:.6rem .8rem;margin:.5rem 0;display:flex;gap:.5rem;align-items:center}
+.row a{flex:1;word-break:break-all;font-size:.9rem}.row button{margin:0;padding:.3rem .9rem;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Tạo link mời riêng cho từng khách</h1>
+<p>Nhập tên khách, <b>mỗi dòng một người</b> (ví dụ: <i>Anh Nam &amp; Chị Hoa</i>). Bấm “Tạo link” rồi sao chép gửi qua Zalo/Messenger.</p>
+<textarea id="names" placeholder="Anh Nam & Chị Hoa&#10;Gia đình chú Bảy&#10;Bạn Linh"></textarea>
+<button id="go">Tạo link</button>
+<div id="out"></div>
+<script>
+var base = location.href.replace(/tao-link\.html.*$/, '');
+document.getElementById('go').onclick = function () {
+  var out = document.getElementById('out'); out.innerHTML = '';
+  document.getElementById('names').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (n) {
+    var url = base + '?to=' + encodeURIComponent(n);
+    var row = document.createElement('div'); row.className = 'row';
+    var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.textContent = n + ' — ' + url;
+    var b = document.createElement('button'); b.textContent = 'Sao chép';
+    b.onclick = function () { navigator.clipboard.writeText(url); b.textContent = 'Đã chép ✓'; };
+    row.appendChild(a); row.appendChild(b); out.appendChild(row);
+  });
+};
+</script>
+</body>
+</html>
