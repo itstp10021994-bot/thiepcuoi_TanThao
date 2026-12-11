@@ -161,3 +161,41 @@ figcaption{margin-top:.8rem;display:flex;flex-direction:column}
   [data-anim]{opacity:1;transform:none}
 }
 @media (max-height:700px){.chibi{width:170px}.cover-card h1{font-size:2.3rem}}
+
+/* ===== Màn hình máy tính ===== */
+body{background-color:var(--red)}
+.side-decor{display:none}
+@media (min-width:900px){
+  body{background:#5e0915 var(--pattern) repeat fixed;background-size:96px}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(140,16,34,.0) 30%,rgba(40,0,8,.55) 100%);pointer-events:none;z-index:0}
+  main{position:relative;z-index:1;max-width:860px;margin:48px auto;background:var(--red) radial-gradient(ellipse at top,rgba(255,255,255,.07),transparent 50%);
+    border:1.5px solid var(--gold);outline:1px solid rgba(224,191,134,.45);outline-offset:10px;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .hero{min-height:min(92vh,860px)}
+  .sec{padding:4.5rem 3rem}
+  .cover-card{max-width:440px}
+  .chibi{width:250px}
+  .families{gap:3rem}
+  .carousel{height:540px}
+}
+@media (min-width:1150px){
+  .side-decor{display:block;position:fixed;top:0;bottom:0;width:calc((100vw - 860px) / 2 - 30px);z-index:0;pointer-events:none}
+  .side-decor.left{left:0}.side-decor.right{right:0}
+  .side-lanterns{display:flex;justify-content:space-around;padding:0 10%}
+  .side-lanterns .lantern{width:clamp(56px,6vw,84px)}
+  .side-lanterns .lantern.sm{width:clamp(40px,4vw,58px);animation-delay:-1.1s;margin-top:-18px}
+  .side-decor.right .side-lanterns{flex-direction:row-reverse}
+  .medal{position:absolute;top:44%;left:50%;width:clamp(110px,11vw,160px);aspect-ratio:1;margin-left:calc(clamp(110px,11vw,160px) / -2);border-radius:50%;
+    border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(110,11,26,.8),0 0 0 9px rgba(224,191,134,.5),0 0 40px rgba(224,191,134,.25);
+    background:radial-gradient(circle,var(--red3),var(--red2));display:grid;place-items:center;transform:translateY(var(--py,0));animation:medal 6s ease-in-out infinite}
+  .medal span{font-family:"Noto Serif SC","Songti SC",serif;color:var(--gold);font-size:clamp(3rem,5vw,4.6rem);line-height:1;animation:glow 3s ease-in-out infinite}
+  @keyframes medal{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+  .side-branch{position:absolute;bottom:0;width:120%;max-width:340px}
+  .side-branch svg{display:block;width:100%}
+  .side-decor.left .side-branch{left:0;transform:scaleY(-1)}
+  .side-decor.right .side-branch{right:0;transform:scale(-1,-1)}
+  .side-branch .blossoms{animation:sway 5s ease-in-out infinite;transform-origin:0 0}
+}
+.sparkle{position:fixed;z-index:70;pointer-events:none;color:var(--gold);font-size:12px;transform:translate(-50%,-50%);animation:spark .9s ease-out forwards}
+@keyframes spark{to{opacity:0;transform:translate(-50%,calc(-50% + 24px)) scale(.3) rotate(90deg)}}
+.door.left{background:var(--pattern) repeat,radial-gradient(circle at 100% 30%,var(--red3),var(--red2) 70%);background-size:96px,auto}
+.door.right{background:var(--pattern) repeat,radial-gradient(circle at 0 30%,var(--red3),var(--red2) 70%);background-size:96px,auto}

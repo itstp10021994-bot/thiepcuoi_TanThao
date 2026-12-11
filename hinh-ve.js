@@ -73,6 +73,8 @@ window.HINH_VE = {
   </g>\
 </svg>',
 
+  pattern: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><g fill="none" stroke="#e0bf86" stroke-opacity=".13" stroke-width="1.2"><path d="M48 4 92 48 48 92 4 48Z"/><path d="M48 24 72 48 48 72 24 48Z"/><circle cx="48" cy="48" r="6"/><circle cx="0" cy="0" r="10"/><circle cx="96" cy="0" r="10"/><circle cx="0" cy="96" r="10"/><circle cx="96" cy="96" r="10"/></g><g fill="#e0bf86" fill-opacity=".16"><circle cx="48" cy="48" r="2"/><circle cx="48" cy="4" r="2"/><circle cx="4" cy="48" r="2"/><circle cx="92" cy="48" r="2"/><circle cx="48" cy="92" r="2"/></g></svg>'),
+
   divider: '\
 <svg class="divider-svg" viewBox="0 0 240 24" aria-hidden="true">\
   <path d="M0 12h92M148 12h92" stroke="#e0bf86" stroke-width="1.2"/>\

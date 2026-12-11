@@ -15,6 +15,26 @@
     var d = document.createElement('div'); d.className = 'divider'; d.innerHTML = ART.divider || ''; h.insertAdjacentElement('afterend', d);
   });
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ART.pattern) document.documentElement.style.setProperty('--pattern', 'url("' + ART.pattern + '")');
+
+  // Máy tính: hoa văn hai bên chuyển động theo cuộn trang + vệt lấp lánh theo chuột
+  if (!reduce && window.matchMedia('(min-width: 1150px)').matches) {
+    var medals = document.querySelectorAll('.medal'), raf = 0;
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; var y = Math.sin(scrollY / 400) * 40; medals.forEach(function (m) { m.style.setProperty('--py', y + 'px'); }); });
+    }, { passive: true });
+  }
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    var last = 0;
+    document.addEventListener('mousemove', function (e) {
+      var now = Date.now(); if (now - last < 45) return; last = now;
+      var sp = document.createElement('span'); sp.className = 'sparkle';
+      sp.textContent = Math.random() > .5 ? '✦' : '❤';
+      sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px';
+      document.body.appendChild(sp); setTimeout(function () { sp.remove(); }, 900);
+    });
+  }
 
   // Lời gọi khách chung cho tất cả mọi người
   var guest = T.khachMacDinh || 'Quý khách';
