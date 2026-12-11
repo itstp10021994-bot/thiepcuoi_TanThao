@@ -31,9 +31,14 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 - Muốn xóa ảnh album: mở ảnh trên GitHub → nút **…** → **Delete file**.
 - Nên nén ảnh dưới ~1MB/ảnh (dùng tinypng.com hoặc squoosh.app) để khách mở nhanh.
 
-## 4. Gửi cho khách
-Tất cả khách dùng chung **1 link**: `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/`
-Thiệp hiển thị "Kính gửi: Quý khách cùng gia đình" (sửa câu này ở `khachMacDinh` trong `noi-dung.js`).
+## 4. Gửi cho khách — có 2 thiệp riêng
+| Thiệp | Link (GitHub Pages) | Link (Vercel) |
+|---|---|---|
+| Thiệp nhà trai (Lễ Thành Hôn 17/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/` | `https://<tên-dự-án>.vercel.app/` |
+| Thiệp báo hỷ (Tiệc 24/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/bao-hy/` | `https://<tên-dự-án>.vercel.app/bao-hy/` |
+
+Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai` và `thiepBaoHy`.
+Ảnh, tên, gia đình, album, mừng cưới, nhạc dùng chung cho cả 2 thiệp.
 
 ## 5. Xác nhận tham dự (tùy chọn)
 Tạo 1 Google Form (Họ tên, Số người, Có tham dự không, Lời chúc) → **Gửi** → biểu tượng 🔗 → sao chép link → dán vào `linkXacNhan` trong `noi-dung.js`. Câu trả lời xem trong Google Form.

@@ -1,5 +1,9 @@
 (function () {
-  var T = window.THIEP || {};
+  // Chọn thiệp: trang /bao-hy/ (hoặc link có #bao-hy) là thiệp báo hỷ, còn lại là thiệp nhà trai
+  var BASE = window.THIEP || {};
+  var LOAI = window.LOAI_THIEP || (location.hash === '#bao-hy' ? 'baoHy' : 'nhaTrai');
+  var T = Object.assign({}, BASE, LOAI === 'baoHy' ? BASE.thiepBaoHy : BASE.thiepNhaTrai);
+  T.tieuDeSuKien = LOAI === 'baoHy' ? 'Thông tin tiệc báo hỷ' : 'Thông tin lễ cưới';
   var $ = function (s) { return document.querySelector(s); };
   var get = function (path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, T) || ''; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
@@ -47,7 +51,7 @@
     if (v) el.textContent = v; else if (el.tagName === 'P') el.style.display = 'none';
   });
   document.querySelectorAll('[data-img]').forEach(function (el) { setImg(el, get(el.getAttribute('data-img'))); });
-  document.title = 'Thiệp cưới ' + (T.chuRe || '') + ' & ' + (T.coDau || '');
+  document.title = (T.tenThiep || 'Thiệp cưới') + ' ' + (T.chuRe || '') + ' & ' + (T.coDau || '');
 
   // Ảnh bìa
   var bg = new Image();

@@ -4,18 +4,57 @@
    - Ảnh: tải lên thư mục "anh" (xem HUONG-DAN.md).
    ===================================================================== */
 window.THIEP = {
+
+  /* ================= HAI THIỆP RIÊNG =================
+     - Thiệp nhà trai: link chính  (…/)
+     - Thiệp báo hỷ:  link …/bao-hy/
+     Mỗi thiệp có tên thiệp, ngày giờ đếm ngược, lời mời và sự kiện riêng.
+     "banDo": dán link Google Maps. Ngày giờ dạng NĂM-THÁNG-NGÀYTGIỜ:PHÚT */
+  thiepNhaTrai: {
+    tenThiep: "Thiệp mời cưới",
+    tieuDe: "Thư mời",
+    baoTin: "Trân trọng báo tin lễ thành hôn của",
+    ngayCuoi: "2027-01-17T10:30",
+    ngayAmLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+    loiMoi: "Trân trọng kính mời đến dự Lễ Thành Hôn và chung vui cùng gia đình chúng tôi",
+    suKien: [
+      {
+        ten: "Lễ Thành Hôn",
+        gio: "10:30",
+        ngay: "2027-01-17",
+        amLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+        diaDiem: "Tại tư gia nhà trai",
+        diaChi: "Buôn Kmrơng, Xã Krông Pắc, Tỉnh Đắk Lắk (Thôn 1A - Hòa An - Krông Pắc - Đắk Lắk cũ)",
+        banDo: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+1A+H%C3%B2a+An+Kr%C3%B4ng+P%E1%BA%AFc+%C4%90%E1%BA%AFk+L%E1%BA%AFk"
+      }
+    ]
+  },
+
+  thiepBaoHy: {
+    tenThiep: "Thiệp báo hỷ",
+    tieuDe: "Báo hỷ",
+    baoTin: "Trân trọng báo tin vui ngày chung đôi của",
+    ngayCuoi: "2027-01-24T18:30",
+    ngayAmLich: "Nhằm ngày 17 tháng 12 năm Bính Ngọ",
+    loiMoi: "Trân trọng kính mời đến dự Tiệc Báo Hỷ và chung vui cùng chúng tôi",
+    suKien: [
+      {
+        ten: "Tiệc Báo Hỷ",
+        gio: "18:30",
+        ngay: "2027-01-24",
+        amLich: "Nhằm ngày 17 tháng 12 năm Bính Ngọ",
+        diaDiem: "Nhà hàng Vườn Câu 2",
+        diaChi: "171 Đ. Nguyễn Thái Sơn, Hạnh Thông, Hồ Chí Minh",
+        banDo: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+V%C6%B0%E1%BB%9Dn+C%C3%A2u+2+171+Nguy%E1%BB%85n+Th%C3%A1i+S%C6%A1n"
+      }
+    ]
+  },
   // Tên cô dâu chú rể
   chuRe: "Thảo",
   coDau: "Huyền",
   hoTenChuRe: "Hoàng Tấn Thảo",
   hoTenCoDau: "Lê Thị Huyền",
 
-  // Ngày cưới chính (dùng cho đồng hồ đếm ngược) — định dạng: NĂM-THÁNG-NGÀYTGIỜ:PHÚT
-  ngayCuoi: "2027-01-17T10:30",
-  ngayAmLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
-
-  // Lời mời
-  loiMoi: "Trân trọng kính mời đến dự buổi tiệc chung vui cùng gia đình chúng tôi",
   // Lời gọi khách (dùng chung cho tất cả khách mời)
   khachMacDinh: "Quý khách cùng gia đình",
 
@@ -31,27 +70,6 @@ window.THIEP = {
     diaChi: "Ấp Bồn Xăng, Xã Lộc Quang, TP Đồng Nai"
   },
 
-  // Các sự kiện (thêm/bớt tùy ý). "banDo": dán link Google Maps
-  suKien: [
-    {
-      ten: "Lễ Thành Hôn",
-      gio: "10:30",
-      ngay: "2027-01-17",
-      amLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
-      diaDiem: "Tại tư gia nhà trai",
-      diaChi: "Buôn Kmrơng, Xã Krông Pắc, Tỉnh Đắk Lắk (Thôn 1A - Hòa An - Krông Pắc - Đắk Lắk cũ)",
-      banDo: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+1A+H%C3%B2a+An+Kr%C3%B4ng+P%E1%BA%AFc+%C4%90%E1%BA%AFk+L%E1%BA%AFk"
-    },
-    {
-      ten: "Tiệc Báo Hỷ",
-      gio: "18:30",
-      ngay: "2027-01-24",
-      amLich: "Nhằm ngày 17 tháng 12 năm Bính Ngọ",
-      diaDiem: "Nhà hàng Vườn Câu 2",
-      diaChi: "171 Đ. Nguyễn Thái Sơn, Hạnh Thông, Hồ Chí Minh",
-      banDo: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+V%C6%B0%E1%BB%9Dn+C%C3%A2u+2+171+Nguy%E1%BB%85n+Th%C3%A1i+S%C6%A1n"
-    }
-  ],
 
   // Câu chuyện / lời nhắn ngắn (có thể để trống "")
   loiNhan: "Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình. Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng mình!",
