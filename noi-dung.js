@@ -5,14 +5,14 @@
    ===================================================================== */
 window.THIEP = {
   // Tên cô dâu chú rể
-  chuRe: "Tân",
-  coDau: "Thảo",
-  hoTenChuRe: "Nguyễn Văn Tân",
-  hoTenCoDau: "Trần Thị Thảo",
+  chuRe: "Thảo",
+  coDau: "Huyền",
+  hoTenChuRe: "Hoàng Tấn Thảo",
+  hoTenCoDau: "Lê Thị Huyền",
 
   // Ngày cưới chính (dùng cho đồng hồ đếm ngược) — định dạng: NĂM-THÁNG-NGÀYTGIỜ:PHÚT
-  ngayCuoi: "2027-01-10T11:00",
-  ngayAmLich: "Nhằm ngày 03 tháng 12 năm Bính Ngọ",
+  ngayCuoi: "2027-01-17T10:30",
+  ngayAmLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
 
   // Lời mời
   loiMoi: "Trân trọng kính mời đến dự buổi tiệc chung vui cùng gia đình chúng tôi",
@@ -21,41 +21,35 @@ window.THIEP = {
 
   // Thông tin gia đình
   nhaTrai: {
-    bo: "Ông Nguyễn Văn A",
-    me: "Bà Lê Thị B",
-    diaChi: "Xã ..., Huyện ..., Tỉnh ..."
+    bo: "Ông Hoàng Tấn Ngọc",
+    me: "Bà Nguyễn Thị Cam",
+    diaChi: "Buôn Kmrơng, Xã Krông Pắc, Tỉnh Đắk Lắk"
   },
   nhaGai: {
-    bo: "Ông Trần Văn C",
-    me: "Bà Phạm Thị D",
-    diaChi: "Xã ..., Huyện ..., Tỉnh ..."
+    bo: "Ông Lê Quang Nhu",
+    me: "Bà Cáp Thị Lan",
+    diaChi: "Ấp Bồn Xăng, Xã Lộc Quang, TP Đồng Nai"
   },
 
   // Các sự kiện (thêm/bớt tùy ý). "banDo": dán link Google Maps
   suKien: [
     {
-      ten: "Lễ Vu Quy",
-      gio: "08:00",
-      ngay: "2027-01-10",
-      diaDiem: "Tư gia nhà gái",
-      diaChi: "Xã ..., Huyện ..., Tỉnh ...",
-      banDo: "https://maps.google.com"
-    },
-    {
       ten: "Lễ Thành Hôn",
-      gio: "10:00",
-      ngay: "2027-01-10",
-      diaDiem: "Tư gia nhà trai",
-      diaChi: "Xã ..., Huyện ..., Tỉnh ...",
-      banDo: "https://maps.google.com"
+      gio: "10:30",
+      ngay: "2027-01-17",
+      amLich: "Nhằm ngày 10 tháng 12 năm Bính Ngọ",
+      diaDiem: "Tại tư gia nhà trai",
+      diaChi: "Buôn Kmrơng, Xã Krông Pắc, Tỉnh Đắk Lắk (Thôn 1A - Hòa An - Krông Pắc - Đắk Lắk cũ)",
+      banDo: "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+1A+H%C3%B2a+An+Kr%C3%B4ng+P%E1%BA%AFc+%C4%90%E1%BA%AFk+L%E1%BA%AFk"
     },
     {
-      ten: "Tiệc Cưới",
-      gio: "11:00",
-      ngay: "2027-01-10",
-      diaDiem: "Nhà hàng ...",
-      diaChi: "Số ..., Đường ..., Quận ..., TP ...",
-      banDo: "https://maps.google.com"
+      ten: "Tiệc Báo Hỷ",
+      gio: "18:30",
+      ngay: "2027-01-24",
+      amLich: "Nhằm ngày 17 tháng 12 năm Bính Ngọ",
+      diaDiem: "Nhà hàng Vườn Câu 2",
+      diaChi: "171 Đ. Nguyễn Thái Sơn, Hạnh Thông, Hồ Chí Minh",
+      banDo: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0+h%C3%A0ng+V%C6%B0%E1%BB%9Dn+C%C3%A2u+2+171+Nguy%E1%BB%85n+Th%C3%A1i+S%C6%A1n"
     }
   ],
 
@@ -73,8 +67,8 @@ window.THIEP = {
 
   // Hộp mừng cưới (để trống "" nếu không muốn hiển thị). Ảnh QR tải lên thư mục "anh"
   mungCuoi: [
-    { ten: "Mừng cưới chú rể", nganHang: "Vietcombank", soTK: "0123456789", chuTK: "NGUYEN VAN TAN", qr: "anh/qr-chu-re.jpg" },
-    { ten: "Mừng cưới cô dâu", nganHang: "Techcombank", soTK: "9876543210", chuTK: "TRAN THI THAO", qr: "anh/qr-co-dau.jpg" }
+    { ten: "Mừng cưới chú rể", nganHang: "Vietcombank", soTK: "0123456789", chuTK: "HOANG TAN THAO", qr: "anh/qr-chu-re.jpg" },
+    { ten: "Mừng cưới cô dâu", nganHang: "Techcombank", soTK: "9876543210", chuTK: "LE THI HUYEN", qr: "anh/qr-co-dau.jpg" }
   ],
 
   // Xác nhận tham dự: dán link Google Form (để "" để ẩn nút)

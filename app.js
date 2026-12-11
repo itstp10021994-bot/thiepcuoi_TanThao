@@ -48,6 +48,7 @@
     var day = isNaN(d) ? esc(e.ngay) : thu[d.getDay()] + ', ' + fmt(d).replace(/ /g, '');
     return '<div class="event reveal"><h3>' + esc(e.ten) + '</h3>' +
       '<div class="time">' + esc(e.gio) + '</div><div>' + day + '</div>' +
+      (e.amLich ? '<p class="muted"><i>(' + esc(e.amLich) + ')</i></p>' : '') +
       '<p class="place">' + esc(e.diaDiem) + '</p><p class="muted">' + esc(e.diaChi) + '</p>' +
       (e.banDo ? '<a class="btn outline" target="_blank" rel="noopener" href="' + esc(e.banDo) + '">Xem bản đồ</a>' : '') + '</div>';
   }).join('');
