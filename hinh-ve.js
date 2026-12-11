@@ -1,0 +1,82 @@
+/* Hình vẽ trang trí (SVG tự vẽ): cô dâu chú rể chibi, đèn lồng, cành hoa, đường chia mục */
+window.HINH_VE = {
+  couple: '\
+<svg class="couple-svg" viewBox="0 0 320 300" role="img" aria-label="Cô dâu chú rể">\
+  <ellipse cx="160" cy="286" rx="118" ry="9" fill="rgba(0,0,0,.22)"/>\
+  <g class="heart-fly"><path d="M160 58c-6-10-22-8-22 4 0 10 14 18 22 26 8-8 22-16 22-26 0-12-16-14-22-4z" fill="#ff8fa3"/></g>\
+  <g class="groom">\
+    <rect x="97" y="238" width="11" height="38" rx="4" fill="#222"/><rect x="113" y="238" width="11" height="38" rx="4" fill="#222"/>\
+    <ellipse cx="101" cy="278" rx="11" ry="5" fill="#111"/><ellipse cx="121" cy="278" rx="11" ry="5" fill="#111"/>\
+    <path d="M80 176q30-12 60 0l7 70q-37 10-74 0z" fill="#1d1d26"/>\
+    <path d="M100 172l10 32 10-32z" fill="#fff"/>\
+    <path d="M101 176l9 5-9 5zM119 176l-9 5 9 5z" fill="#c8102e"/><circle cx="110" cy="181" r="2.6" fill="#a00c25"/>\
+    <circle cx="110" cy="214" r="2" fill="#555"/><circle cx="110" cy="228" r="2" fill="#555"/>\
+    <path d="M128 186l7 -2 2 6z" fill="#e8b4b8"/>\
+    <path d="M84 182q-10 22-12 46" stroke="#1d1d26" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="72" cy="232" r="7" fill="#ffe1c8"/>\
+    <path d="M137 184q18 16 32 28" stroke="#1d1d26" stroke-width="14" stroke-linecap="round" fill="none"/>\
+    <circle cx="58" cy="124" r="9" fill="#ffd6b8"/><circle cx="162" cy="124" r="9" fill="#ffd6b8"/>\
+    <circle cx="110" cy="120" r="52" fill="#ffe1c8"/>\
+    <path d="M58 120q-4-60 52-61 58 1 54 58-12-26-44-28-18 12-50 6-8 8-12 25z" fill="#2b1b17"/>\
+    <path d="M118 90q20-2 34 14" stroke="#4a2f28" stroke-width="3" fill="none" stroke-linecap="round"/>\
+    <g class="eyes"><ellipse cx="92" cy="128" rx="6" ry="8" fill="#2b1b17"/><ellipse cx="128" cy="128" rx="6" ry="8" fill="#2b1b17"/>\
+    <circle cx="94" cy="125" r="2.2" fill="#fff"/><circle cx="130" cy="125" r="2.2" fill="#fff"/></g>\
+    <ellipse cx="80" cy="145" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/><ellipse cx="140" cy="145" rx="9" ry="5" fill="#ff9aa8" opacity=".75"/>\
+    <path d="M102 150q8 9 16 0" stroke="#8a3b3b" stroke-width="3" fill="none" stroke-linecap="round"/>\
+  </g>\
+  <g class="bride">\
+    <path d="M166 118q-12 62 8 84l12-52zM254 118q12 62-8 84l-12-52z" fill="#2b1b17"/>\
+    <path d="M186 178q24-12 48 0l18 94q-42 12-84 0z" fill="#d7263d"/>\
+    <path d="M200 182q10 40 0 92M220 182q-10 40 0 92" stroke="#b81d33" stroke-width="2" fill="none"/>\
+    <g fill="#f6d28b"><circle cx="198" cy="214" r="3"/><circle cx="222" cy="232" r="3"/><circle cx="192" cy="252" r="3"/><circle cx="228" cy="262" r="3"/><circle cx="214" cy="200" r="2.4"/><circle cx="208" cy="244" r="2.4"/></g>\
+    <rect x="200" y="170" width="20" height="9" rx="4" fill="#f2c46d"/>\
+    <path d="M190 186q-10 14-16 26" stroke="#d7263d" stroke-width="14" stroke-linecap="round" fill="none"/>\
+    <circle cx="172" cy="213" r="7.5" fill="#ffe1c8"/>\
+    <path d="M232 186q10 18-4 34" stroke="#d7263d" stroke-width="14" stroke-linecap="round" fill="none"/>\
+    <g class="bouquet"><path d="M222 226l6 26 6-26z" fill="#5c8a3a"/><circle cx="220" cy="222" r="7" fill="#ff5c7a"/><circle cx="232" cy="219" r="7" fill="#ff8fa3"/><circle cx="226" cy="211" r="7" fill="#fff0f3"/><circle cx="238" cy="229" r="5" fill="#ff5c7a"/><circle cx="215" cy="232" r="5" fill="#ffd1dc"/></g>\
+    <circle cx="210" cy="120" r="52" fill="#ffe1c8"/>\
+    <path d="M158 122q-4-62 52-62 56 0 52 62-6-24-26-32-24 16-54 2-16 8-24 30z" fill="#2b1b17"/>\
+    <ellipse cx="210" cy="68" rx="48" ry="16" fill="#d7263d" stroke="#f2c46d" stroke-width="3"/>\
+    <path d="M168 68q42 10 84 0" stroke="#f2c46d" stroke-width="2" fill="none"/>\
+    <circle cx="210" cy="60" r="4" fill="#f2c46d"/><circle cx="190" cy="64" r="2.5" fill="#f2c46d"/><circle cx="230" cy="64" r="2.5" fill="#f2c46d"/>\
+    <g class="eyes"><ellipse cx="192" cy="128" rx="6" ry="8" fill="#2b1b17"/><ellipse cx="228" cy="128" rx="6" ry="8" fill="#2b1b17"/>\
+    <circle cx="194" cy="125" r="2.2" fill="#fff"/><circle cx="230" cy="125" r="2.2" fill="#fff"/>\
+    <path d="M184 122l-4-3M236 122l4-3" stroke="#2b1b17" stroke-width="2.4" stroke-linecap="round"/></g>\
+    <ellipse cx="180" cy="145" rx="9" ry="5" fill="#ff9aa8" opacity=".8"/><ellipse cx="240" cy="145" rx="9" ry="5" fill="#ff9aa8" opacity=".8"/>\
+    <path d="M204 150q6 7 12 0" stroke="#b03a48" stroke-width="3" fill="none" stroke-linecap="round"/>\
+  </g>\
+</svg>',
+
+  lantern: '\
+<svg class="lantern-svg" viewBox="0 0 60 130" aria-hidden="true">\
+  <line x1="30" y1="0" x2="30" y2="22" stroke="#e0bf86" stroke-width="2"/>\
+  <rect x="18" y="20" width="24" height="8" rx="2" fill="#e0bf86"/>\
+  <ellipse cx="30" cy="58" rx="27" ry="32" fill="#d7263d"/>\
+  <path d="M30 26q-16 32 0 64M30 26q16 32 0 64M30 26v64" stroke="#a3192e" stroke-width="2" fill="none"/>\
+  <ellipse cx="22" cy="48" rx="6" ry="12" fill="#ff6b7f" opacity=".45"/>\
+  <text x="30" y="66" text-anchor="middle" font-size="20" fill="#f7d58f" font-family="serif">囍</text>\
+  <rect x="18" y="88" width="24" height="7" rx="2" fill="#e0bf86"/>\
+  <path d="M24 95v26M28 95v30M32 95v30M36 95v26" stroke="#e0bf86" stroke-width="2"/>\
+</svg>',
+
+  branch: '\
+<svg class="branch-svg" viewBox="0 0 200 140" aria-hidden="true">\
+  <path d="M0 10q60 10 90 40t110 50" stroke="#5a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>\
+  <path d="M60 24q10 20 4 40M120 70q20-4 30-24" stroke="#5a2a1e" stroke-width="3" fill="none" stroke-linecap="round"/>\
+  <g class="blossoms">\
+    <g transform="translate(40 18)"><circle r="9" fill="#ffd1dc"/><circle r="3.5" fill="#f2c46d"/></g>\
+    <g transform="translate(66 62)"><circle r="8" fill="#ffb3c4"/><circle r="3" fill="#f2c46d"/></g>\
+    <g transform="translate(96 46)"><circle r="10" fill="#ffd1dc"/><circle r="3.5" fill="#f2c46d"/></g>\
+    <g transform="translate(150 46)"><circle r="8" fill="#ffb3c4"/><circle r="3" fill="#f2c46d"/></g>\
+    <g transform="translate(140 84)"><circle r="9" fill="#ffd1dc"/><circle r="3.5" fill="#f2c46d"/></g>\
+    <g transform="translate(184 98)"><circle r="7" fill="#ffb3c4"/><circle r="2.6" fill="#f2c46d"/></g>\
+    <circle cx="20" cy="12" r="4" fill="#ffb3c4"/><circle cx="114" cy="62" r="4" fill="#ffd1dc"/><circle cx="168" cy="74" r="4" fill="#ffd1dc"/>\
+  </g>\
+</svg>',
+
+  divider: '\
+<svg class="divider-svg" viewBox="0 0 240 24" aria-hidden="true">\
+  <path d="M0 12h92M148 12h92" stroke="#e0bf86" stroke-width="1.2"/>\
+  <circle cx="96" cy="12" r="2" fill="#e0bf86"/><circle cx="144" cy="12" r="2" fill="#e0bf86"/>\
+  <path d="M120 3c-4-6-14-5-14 3 0 6 9 11 14 16 5-5 14-10 14-16 0-8-10-9-14-3z" fill="#e0bf86"/>\
+</svg>'
+};

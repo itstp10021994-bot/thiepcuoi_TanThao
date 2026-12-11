@@ -19,8 +19,11 @@
 
 <!-- Màn mở thiệp -->
 <div id="cover" class="cover">
+  <div class="door left"></div><div class="door right"></div>
+  <div class="lanterns"><span class="lantern" data-art="lantern"></span><span class="lantern" data-art="lantern"></span></div>
   <div class="cover-card">
     <p class="small-caps">Thiệp mời cưới</p>
+    <div class="chibi" data-art="couple"></div>
     <h1 class="script"><span data-k="chuRe"></span> <span class="amp">&amp;</span> <span data-k="coDau"></span></h1>
     <p class="to-label">Kính gửi</p>
     <p class="guest" id="guestName"></p>
@@ -31,7 +34,10 @@
 <main>
   <!-- Hero -->
   <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <span class="corner tl" data-art="branch"></span><span class="corner tr" data-art="branch"></span>
     <div class="hero-overlay">
+      <div class="song-hy">囍</div>
       <p class="small-caps light">Save the date</p>
       <h1 class="script big"><span data-k="chuRe"></span> <span class="amp">&amp;</span> <span data-k="coDau"></span></h1>
       <p class="hero-date" id="heroDate"></p>
@@ -43,12 +49,12 @@
     <h2 class="title-box">Thư mời</h2>
     <p class="small-caps">Trân trọng báo tin lễ thành hôn của</p>
     <div class="families">
-      <div class="fam">
+      <div class="fam" data-anim="left">
         <h3>Nhà trai</h3>
         <p data-k="nhaTrai.bo"></p><p data-k="nhaTrai.me"></p>
         <p class="muted" data-k="nhaTrai.diaChi"></p>
       </div>
-      <div class="fam">
+      <div class="fam" data-anim="right">
         <h3>Nhà gái</h3>
         <p data-k="nhaGai.bo"></p><p data-k="nhaGai.me"></p>
         <p class="muted" data-k="nhaGai.diaChi"></p>
@@ -56,9 +62,9 @@
     </div>
 
     <div class="couple">
-      <figure><img class="avatar" data-img="anhChuRe" alt="Chú rể"><figcaption><span class="role">Chú rể</span><span class="script name" data-k="hoTenChuRe"></span></figcaption></figure>
+      <figure data-anim="left"><img class="avatar" data-img="anhChuRe" alt="Chú rể"><figcaption><span class="role">Chú rể</span><span class="script name" data-k="hoTenChuRe"></span></figcaption></figure>
       <div class="heart">❤</div>
-      <figure><img class="avatar" data-img="anhCoDau" alt="Cô dâu"><figcaption><span class="role">Cô dâu</span><span class="script name" data-k="hoTenCoDau"></span></figcaption></figure>
+      <figure data-anim="right"><img class="avatar" data-img="anhCoDau" alt="Cô dâu"><figcaption><span class="role">Cô dâu</span><span class="script name" data-k="hoTenCoDau"></span></figcaption></figure>
     </div>
 
     <p class="invite-text"><span data-k="loiMoi"></span></p>
@@ -105,6 +111,7 @@
       <a class="btn" id="rsvpBtn" target="_blank" rel="noopener">Xác nhận tham dự</a>
       <a class="btn outline" id="phoneBtn">Gọi điện liên hệ</a>
     </div>
+    <div class="chibi small" data-art="couple" data-anim="zoom"></div>
     <p class="thanks script">Thank you!</p>
   </section>
 </main>
@@ -120,6 +127,8 @@
 <button id="musicBtn" class="music" hidden aria-label="Bật/tắt nhạc">♫</button>
 <audio id="bgm" loop></audio>
 
+<script src="hinh-ve.js"></script>
+<script src="nhac.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

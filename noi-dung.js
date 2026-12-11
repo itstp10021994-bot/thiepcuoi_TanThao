@@ -76,6 +76,6 @@ window.THIEP = {
   // Số điện thoại liên hệ (để "" để ẩn)
   dienThoai: "0900000000",
 
-  // Nhạc nền: tải file mp3 vào thư mục "anh" rồi ghi tên, ví dụ "anh/nhac.mp3" (để "" để tắt)
+  // Nhạc nền: để "" = hộp nhạc có sẵn; muốn dùng bài riêng thì tải mp3 vào thư mục "anh" rồi ghi "anh/nhac.mp3"; ghi "tat" để tắt nhạc
   nhacNen: ""
 };
