@@ -65,10 +65,10 @@ window.THIEP = {
   // (Cần đúng tên tài khoản GitHub và tên kho bên dưới)
   github: { chuKho: "itstp10021994-bot", tenKho: "thiepcuoi_TanThao", nhanh: "main" },
 
-  // Hộp mừng cưới (để trống "" nếu không muốn hiển thị). Ảnh QR tải lên thư mục "anh"
+  // Hộp mừng cưới: điền số tài khoản (soTK) thì mới hiện; để soTK: "" là ẩn. Ảnh QR tải lên thư mục "anh"
   mungCuoi: [
-    { ten: "Mừng cưới chú rể", nganHang: "Vietcombank", soTK: "0123456789", chuTK: "HOANG TAN THAO", qr: "anh/qr-chu-re.jpg" },
-    { ten: "Mừng cưới cô dâu", nganHang: "Techcombank", soTK: "9876543210", chuTK: "LE THI HUYEN", qr: "anh/qr-co-dau.jpg" }
+    { ten: "Mừng cưới chú rể", nganHang: "Vietcombank", soTK: "", chuTK: "HOANG TAN THAO", qr: "anh/qr-chu-re.jpg" },
+    { ten: "Mừng cưới cô dâu", nganHang: "Techcombank", soTK: "", chuTK: "LE THI HUYEN", qr: "anh/qr-co-dau.jpg" }
   ],
 
   // Xác nhận tham dự: dán link Google Form (để "" để ẩn nút)
