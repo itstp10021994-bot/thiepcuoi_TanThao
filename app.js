@@ -183,17 +183,26 @@
   lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
 
-  // Nhạc: file mp3 nếu có, không thì dùng hộp nhạc tự phát; "tat" để tắt
+  // Nhạc: phát file mp3 (mặc định anh/nhac.mp3); chưa có file thì phát Canon in D có sẵn; "tat" để tắt
   var audio = $('#bgm'), mbtn = $('#musicBtn'), box = window.HopNhac;
-  var useFile = T.nhacNen && T.nhacNen !== 'tat', useBox = !T.nhacNen && box;
-  if (useFile) audio.src = T.nhacNen;
-  if (useFile || useBox) mbtn.hidden = false;
-  function isOn() { return useFile ? !audio.paused : box.isPlaying(); }
-  function play() {
-    var p = useFile ? audio.play() : box.play();
-    if (p && p.then) p.then(function () { mbtn.classList.add('playing'); }).catch(function () {});
+  var src = T.nhacNen === undefined || T.nhacNen === '' ? 'anh/nhac.mp3' : T.nhacNen;
+  var off = src === 'tat', useFile = !off;
+  function toBox() { useFile = false; if (!box) mbtn.hidden = true; }
+  if (!off) {
+    mbtn.hidden = false;
+    audio.preload = 'auto';
+    audio.addEventListener('error', toBox);
+    audio.src = src;
   }
-  function stop() { if (useFile) audio.pause(); else box.pause(); mbtn.classList.remove('playing'); }
+  function isOn() { return useFile ? !audio.paused : box && box.isPlaying(); }
+  function play() {
+    if (off) return;
+    var p = useFile ? audio.play() : box && box.play();
+    if (p && p.then) p.then(function () { mbtn.classList.add('playing'); }, function () {
+      if (useFile && audio.error) { toBox(); play(); }
+    });
+  }
+  function stop() { if (useFile) audio.pause(); else if (box) box.pause(); mbtn.classList.remove('playing'); }
   mbtn.addEventListener('click', function () { if (isOn()) stop(); else play(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && mbtn.classList.contains('playing')) { stop(); mbtn.dataset.resume = 1; } else if (!document.hidden && mbtn.dataset.resume) { delete mbtn.dataset.resume; play(); } });
 
@@ -203,7 +212,7 @@
     var c = $('#cover');
     c.classList.add('opening', 'hide');
     document.body.classList.remove('locked');
-    if (useFile || useBox) play();
+    play();
     setTimeout(petals, 900);
   });
 

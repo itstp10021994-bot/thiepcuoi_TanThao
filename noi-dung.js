@@ -94,6 +94,7 @@ window.THIEP = {
   // Số điện thoại liên hệ (để "" để ẩn)
   dienThoai: "0900000000",
 
-  // Nhạc nền: để "" = nhạc cưới Canon in D có sẵn; muốn dùng bài riêng thì tải mp3 vào thư mục "anh" rồi ghi "anh/nhac.mp3"; ghi "tat" để tắt nhạc
-  nhacNen: ""
+  // Nhạc nền: chỉ cần tải file "nhac.mp3" vào thư mục "anh" là thiệp tự phát.
+  // Chưa có file thì phát nhạc cưới Canon in D có sẵn. Ghi "tat" để tắt nhạc.
+  nhacNen: "anh/nhac.mp3"
 };

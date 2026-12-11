@@ -25,7 +25,7 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 | Ảnh cô dâu | `co-dau.jpg` | `anh` |
 | Mã QR mừng cưới | `qr-chu-re.jpg`, `qr-co-dau.jpg` | `anh` |
 | Album ảnh cưới | tên bất kỳ (nên đặt 01.jpg, 02.jpg…) | `anh/album` |
-| Nhạc nền riêng (tùy chọn — mặc định đã có nhạc cưới Canon in D) | `nhac.mp3`, rồi ghi `nhacNen: "anh/nhac.mp3"` trong `noi-dung.js` (ghi `"tat"` để tắt nhạc) | `anh` |
+| Nhạc nền (bài "Ngày Cưới" hoặc bài bạn thích) | `nhac.mp3` — chỉ cần tải lên, thiệp tự phát. Chưa có file thì phát Canon in D | `anh` |
 
 - Muốn thay ảnh: tải ảnh mới **trùng tên** để ghi đè.
 - Muốn xóa ảnh album: mở ảnh trên GitHub → nút **…** → **Delete file**.
