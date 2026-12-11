@@ -76,6 +76,6 @@ window.THIEP = {
   // Số điện thoại liên hệ (để "" để ẩn)
   dienThoai: "0900000000",
 
-  // Nhạc nền: để "" = hộp nhạc có sẵn; muốn dùng bài riêng thì tải mp3 vào thư mục "anh" rồi ghi "anh/nhac.mp3"; ghi "tat" để tắt nhạc
+  // Nhạc nền: để "" = nhạc cưới Canon in D có sẵn; muốn dùng bài riêng thì tải mp3 vào thư mục "anh" rồi ghi "anh/nhac.mp3"; ghi "tat" để tắt nhạc
   nhacNen: ""
 };
