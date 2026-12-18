@@ -28,7 +28,7 @@ body.locked{overflow:hidden}
 
 /* Hero */
 .hero{min-height:100vh;min-height:100svh;background:var(--red2);position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:center/cover no-repeat;animation:kenburns 22s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;background:50% 22%/cover no-repeat;animation:kenburns 22s ease-in-out infinite alternate}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translateY(-2%)}}
 .hero-overlay{position:relative;z-index:1}
 .hero-overlay{width:100%;text-align:center;padding:7rem 1rem 4rem;background:linear-gradient(transparent,rgba(110,11,26,.95));color:var(--cream)}
