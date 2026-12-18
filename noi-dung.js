@@ -12,6 +12,7 @@ window.THIEP = {
      "banDo": dán link Google Maps. Ngày giờ dạng NĂM-THÁNG-NGÀYTGIỜ:PHÚT */
   thiepNhaTrai: {
     tenThiep: "Thiệp mời cưới",
+    video: "video/nha-trai.mp4",   // video riêng của thiệp nhà trai (để "" để ẩn)
     tieuDe: "Thư mời",
     baoTin: "Trân trọng báo tin lễ thành hôn của",
     ngayCuoi: "2027-01-17T10:30",
@@ -32,6 +33,7 @@ window.THIEP = {
 
   thiepBaoHy: {
     tenThiep: "Thiệp báo hỷ",
+    video: "video/bao-hy.mp4",     // video riêng của thiệp báo hỷ (để "" để ẩn)
     tieuDe: "Báo hỷ",
     baoTin: "Trân trọng báo tin vui ngày chung đôi của",
     ngayCuoi: "2027-01-24T18:30",
@@ -88,9 +90,6 @@ window.THIEP = {
     { ten: "Mừng cưới cô dâu chú rể", nganHang: "Ngân hàng OCB", soTK: "0016100019981007", chuTK: "HOANG TAN THAO", qr: "anh/qr.png" }
   ],
 
-
-  // Video cưới (để "" để ẩn phần video)
-  video: "video/thao-huyen-anh-cuoi.mp4",
 
   // Nhạc nền: chỉ cần tải file "nhac.mp3" vào thư mục "anh" là thiệp tự phát.
   // Chưa có file thì phát nhạc cưới Canon in D có sẵn. Ghi "tat" để tắt nhạc.
