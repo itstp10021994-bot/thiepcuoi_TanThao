@@ -89,6 +89,9 @@ window.THIEP = {
   ],
 
 
+  // Video cưới (để "" để ẩn phần video)
+  video: "video/thao-huyen-anh-cuoi.mp4",
+
   // Nhạc nền: chỉ cần tải file "nhac.mp3" vào thư mục "anh" là thiệp tự phát.
   // Chưa có file thì phát nhạc cưới Canon in D có sẵn. Ghi "tat" để tắt nhạc.
   nhacNen: "anh/nhac.mp3"

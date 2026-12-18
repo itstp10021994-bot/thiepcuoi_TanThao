@@ -200,6 +200,21 @@
     });
   }
   function stop() { if (useFile) audio.pause(); else if (box) box.pause(); mbtn.classList.remove('playing'); }
+  // Video cưới: bấm xem thì tạm dừng nhạc nền, xem xong bật lại
+  var vid = $('#weddingVideo'), vplay = $('#videoPlay'), musicWasOn = false;
+  if (!T.video) $('#videoSec').style.display = 'none';
+  else {
+    vid.src = T.video;
+    vplay.addEventListener('click', function () { vid.play(); });
+    vid.addEventListener('play', function () {
+      vplay.hidden = true;
+      musicWasOn = mbtn.classList.contains('playing');
+      if (musicWasOn) stop();
+    });
+    function after() { if (musicWasOn) { musicWasOn = false; play(); } }
+    vid.addEventListener('pause', after);
+    vid.addEventListener('ended', function () { vplay.hidden = false; after(); });
+  }
   mbtn.addEventListener('click', function () { if (isOn()) stop(); else play(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && mbtn.classList.contains('playing')) { stop(); mbtn.dataset.resume = 1; } else if (!document.hidden && mbtn.dataset.resume) { delete mbtn.dataset.resume; play(); } });
 
