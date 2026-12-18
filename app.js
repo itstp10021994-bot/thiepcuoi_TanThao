@@ -58,6 +58,18 @@
   bg.onload = function () { $('#heroBg').style.backgroundImage = 'url("' + T.anhBia + '")'; };
   if (T.anhBia) bg.src = T.anhBia;
 
+  // Sao lấp lánh quanh khung vòm ảnh bìa
+  (function () {
+    var arch = $('#arch'); if (!arch) return;
+    var pts = [[-6, 18], [106, 14], [-8, 52], [108, 48], [4, 84], [96, 88], [50, -5], [22, -1], [78, 0], [-4, 34], [104, 70]];
+    pts.forEach(function (p, i) {
+      var s = document.createElement('span'); s.className = 'twinkle'; s.textContent = i % 3 ? '✦' : '❤';
+      s.style.setProperty('--x', p[0] + '%'); s.style.setProperty('--y', p[1] + '%');
+      s.style.setProperty('--s', (10 + (i * 7) % 12) + 'px'); s.style.setProperty('--d', (1.8 + (i % 4) * .5) + 's'); s.style.setProperty('--dl', (i * .37) + 's');
+      arch.appendChild(s);
+    });
+  })();
+
   // Ngày
   var wedding = new Date(T.ngayCuoi);
   function fmt(d) { return ('0' + d.getDate()).slice(-2) + ' . ' + ('0' + (d.getMonth() + 1)).slice(-2) + ' . ' + d.getFullYear(); }
