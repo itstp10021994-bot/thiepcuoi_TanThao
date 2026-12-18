@@ -199,3 +199,7 @@ body{background-color:var(--red)}
 @keyframes spark{to{opacity:0;transform:translate(-50%,calc(-50% + 24px)) scale(.3) rotate(90deg)}}
 .door.left{background:var(--pattern) repeat,radial-gradient(circle at 100% 30%,var(--red3),var(--red2) 70%);background-size:96px,auto}
 .door.right{background:var(--pattern) repeat,radial-gradient(circle at 0 30%,var(--red3),var(--red2) 70%);background-size:96px,auto}
+
+.gifts{grid-template-columns:minmax(0,340px);justify-content:center}
+.gift img{width:220px;height:auto;max-height:none;padding:0;background:#fff;border-radius:12px}
+.gift .bank{font-weight:600;color:var(--cream)}

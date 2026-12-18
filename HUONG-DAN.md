@@ -23,7 +23,7 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 | Ảnh bìa (to, ngang hoặc dọc) | `bia.jpg` | `anh` |
 | Ảnh chú rể | `chu-re.jpg` | `anh` |
 | Ảnh cô dâu | `co-dau.jpg` | `anh` |
-| Mã QR mừng cưới | `qr-chu-re.jpg`, `qr-co-dau.jpg` | `anh` |
+| Mã QR mừng cưới | `qr.png` (số tài khoản sửa ở mục `mungCuoi` trong `noi-dung.js`) | `anh` |
 | Album ảnh cưới | tên bất kỳ (nên đặt 01.jpg, 02.jpg…) | `anh/album` |
 | Nhạc nền (bài "Ngày Cưới" hoặc bài bạn thích) | `nhac.mp3` — chỉ cần tải lên, thiệp tự phát. Chưa có file thì phát Canon in D | `anh` |
 
@@ -39,6 +39,3 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 
 Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai` và `thiepBaoHy`.
 Ảnh, tên, gia đình, album, mừng cưới, nhạc dùng chung cho cả 2 thiệp.
-
-## 5. Xác nhận tham dự (tùy chọn)
-Tạo 1 Google Form (Họ tên, Số người, Có tham dự không, Lời chúc) → **Gửi** → biểu tượng 🔗 → sao chép link → dán vào `linkXacNhan` trong `noi-dung.js`. Câu trả lời xem trong Google Form.

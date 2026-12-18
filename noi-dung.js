@@ -85,14 +85,9 @@ window.THIEP = {
 
   // Hộp mừng cưới: điền số tài khoản (soTK) thì mới hiện; để soTK: "" là ẩn. Ảnh QR tải lên thư mục "anh"
   mungCuoi: [
-    { ten: "Mừng cưới chú rể", nganHang: "Vietcombank", soTK: "", chuTK: "HOANG TAN THAO", qr: "anh/qr-chu-re.jpg" },
-    { ten: "Mừng cưới cô dâu", nganHang: "Techcombank", soTK: "", chuTK: "LE THI HUYEN", qr: "anh/qr-co-dau.jpg" }
+    { ten: "Mừng cưới cô dâu chú rể", nganHang: "Ngân hàng OCB", soTK: "0016100019981007", chuTK: "HOANG TAN THAO", qr: "anh/qr.png" }
   ],
 
-  // Xác nhận tham dự: dán link Google Form (để "" để ẩn nút)
-  linkXacNhan: "",
-  // Số điện thoại liên hệ (để "" để ẩn)
-  dienThoai: "0900000000",
 
   // Nhạc nền: chỉ cần tải file "nhac.mp3" vào thư mục "anh" là thiệp tự phát.
   // Chưa có file thì phát nhạc cưới Canon in D có sẵn. Ghi "tat" để tắt nhạc.

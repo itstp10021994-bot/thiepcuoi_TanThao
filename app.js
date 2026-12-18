@@ -105,9 +105,6 @@
     if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done); else done();
   });
 
-  // Xác nhận / điện thoại
-  if (T.linkXacNhan) $('#rsvpBtn').href = T.linkXacNhan; else $('#rsvpBtn').style.display = 'none';
-  if (T.dienThoai) $('#phoneBtn').href = 'tel:' + T.dienThoai; else $('#phoneBtn').style.display = 'none';
 
   // Album: tự đọc ảnh trong thư mục anh/album trên GitHub
   var photos = [], idx = 0, timer;
