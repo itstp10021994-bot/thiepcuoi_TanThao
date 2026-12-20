@@ -101,3 +101,7 @@
   .theme-nhagai .medal span{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(1.9rem,2.8vw,2.7rem);animation:none;white-space:nowrap}
 }
 .theme-nhagai .thu-bac{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.05rem;color:var(--muted)}
+/* Mượt trên điện thoại */
+.theme-nhagai .arch{animation:none}
+.theme-nhagai .arch::after{box-shadow:0 0 50px rgba(244,220,214,.95)}
+.theme-nhagai .avatar{box-shadow:0 14px 30px rgba(120,90,60,.18)}

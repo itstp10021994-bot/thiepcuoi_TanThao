@@ -215,7 +215,7 @@
   function toBox() { useFile = false; if (!box) mbtn.hidden = true; }
   if (!off) {
     mbtn.hidden = false;
-    audio.preload = 'auto';
+    audio.preload = 'none';   // chỉ tải nhạc khi mở thiệp, không giành mạng với ảnh
     audio.addEventListener('error', toBox);
     audio.src = src;
   }
@@ -249,12 +249,17 @@
 
   // Mở thiệp
   document.body.classList.add('locked');
+  document.documentElement.classList.add('locked');
   $('#openBtn').addEventListener('click', function () {
     var c = $('#cover');
+    // Nhả màn che ngay lập tức để khách vuốt được liền, cửa mở chỉ còn là hình ảnh
+    c.style.pointerEvents = 'none';
     c.classList.add('opening', 'hide');
     document.body.classList.remove('locked');
+    document.documentElement.classList.remove('locked');
     play();
-    setTimeout(petals, 900);
+    setTimeout(function () { c.style.display = 'none'; }, 1200);   // gỡ hẳn màn che khi cửa mở xong
+    setTimeout(petals, 1300);
   });
 
   // Hiệu ứng hiện dần
