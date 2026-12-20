@@ -85,6 +85,8 @@ window.THIEP = {
   coDau: "Huyền",
   hoTenChuRe: "Hoàng Tấn Thảo",
   hoTenCoDau: "Lê Thị Huyền",
+  thuBacChuRe: "Thứ nam",      // hiện dưới tên chú rể (để "" để ẩn)
+  thuBacCoDau: "Trưởng nữ",    // hiện dưới tên cô dâu
 
   // Lời gọi khách (dùng chung cho tất cả khách mời)
   khachMacDinh: "Quý khách cùng gia đình",

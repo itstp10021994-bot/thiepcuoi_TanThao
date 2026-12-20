@@ -259,3 +259,7 @@ main,.hero,#albumSec{overflow-x:hidden;overflow-x:clip}
 #albumSec{overflow-y:visible}
 img,video,svg{max-width:100%}
 body{padding-bottom:env(safe-area-inset-bottom)}
+
+/* Thứ bậc trong gia đình (Thứ nam / Trưởng nữ) */
+.thu-bac{font-family:"Noto Serif",serif;font-style:italic;font-size:.95rem;color:var(--cream);letter-spacing:.06em;margin-top:.15rem;white-space:nowrap}
+.thu-bac:empty{display:none}
