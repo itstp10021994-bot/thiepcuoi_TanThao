@@ -21,7 +21,34 @@
   }
   var $ = function (s) { return document.querySelector(s); };
   var get = function (path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, T) || ''; };
+  // Chống rớt chữ vô nghĩa: dính các cụm Viết Hoa (tên riêng, địa danh), chữ + số, và 2 từ cuối câu
+  var UP = /^[A-ZĐÀ-ỸÂĂÊÔƠƯÁÉÍÓÚÝ0-9(]/;
+  // Các cụm từ luôn đi liền nhau
+  var CUM = ['Trân trọng', 'báo tin', 'kính mời', 'đến dự', 'chung vui', 'cùng gia đình', 'chúng tôi', 'chúng mình', 'ngày chung đôi', 'tin vui',
+    'Nhằm ngày', 'năm Bính Ngọ', 'lễ thành hôn', 'lễ vu quy', 'tiệc báo hỷ', 'tư gia', 'nhà trai', 'nhà gái', 'Nhà hàng', 'hân hạnh', 'đón tiếp', 'Quý khách'];
+  var CUM_RE = new RegExp('(' + CUM.map(function (c) { return c.replace(/ /g, '\\s'); }).join('|') + ')', 'gi');
+  function tidy(str) {
+    str = String(str == null ? '' : str).replace(CUM_RE, function (m) { return m.replace(/\s/g, '\u00a0'); });
+    var w = str.split(' '), out = [];
+    for (var i = 0; i < w.length; i++) {
+      var prev = out.length ? out[out.length - 1] : null, cur = w[i];
+      var glue = prev !== null && (
+        (UP.test(cur) && UP.test(prev.split('\u00a0').pop()) && !/[,;.:)]$/.test(prev)) ||  // cụm Viết Hoa
+        /^\d/.test(cur) && !/[,;.:]$/.test(prev) ||                                           // "ngày 03", "tháng 12"
+        /^[-–·&]$/.test(cur) || /^[-–·&]$/.test(prev.split('\u00a0').pop()));
+      if (glue) out[out.length - 1] = prev + '\u00a0' + cur; else out.push(cur);
+    }
+    if (out.length > 2 && out[out.length - 1].length < 12) { var l = out.pop(); out[out.length - 1] += '\u00a0' + l; }
+    return out.join(' ');
+  }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
+  var et = function (x) { return esc(tidy(x)); };
+  // Địa chỉ: mỗi đoạn giữa dấu phẩy giữ trên một dòng
+  var addr = function (x) {
+    return String(x || '').split(/(,\s*|\s(?=\()|\s[-–]\s)/).map(function (p, i) {
+      return i % 2 ? esc(p) : '<span class="nw">' + esc(p) + '</span>';
+    }).join('');
+  };
 
   // Ảnh giữ chỗ khi chưa tải ảnh lên
   var PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="100%" height="100%" fill="#eadad3"/><text x="50%" y="50%" fill="#a58c84" font-family="sans-serif" font-size="30" text-anchor="middle">Chưa có ảnh</text></svg>');
@@ -64,7 +91,7 @@
   // Điền chữ
   document.querySelectorAll('[data-k]').forEach(function (el) {
     var v = get(el.getAttribute('data-k'));
-    if (v) el.textContent = v; else if (el.tagName === 'P') el.style.display = 'none';
+    if (v && /diaChi$/.test(el.getAttribute('data-k'))) el.innerHTML = addr(v); else if (v) el.textContent = tidy(v); else if (el.tagName === 'P') el.style.display = 'none';
   });
   document.querySelectorAll('[data-img]').forEach(function (el) { setImg(el, get(el.getAttribute('data-img'))); });
   document.title = (T.tenThiep || 'Thiệp cưới') + ' ' + (NHA_GAI ? T.coDau + ' & ' + T.chuRe : T.chuRe + ' & ' + T.coDau);
@@ -112,8 +139,8 @@
     var day = isNaN(d) ? esc(e.ngay) : thu[d.getDay()] + ', ' + fmt(d).replace(/ /g, '');
     return '<div class="event" data-anim="up" style="transition-delay:' + (i * .15) + 's"><h3>' + esc(e.ten) + '</h3>' +
       '<div class="time">' + esc(e.gio) + '</div><div>' + day + '</div>' +
-      (e.amLich ? '<p class="muted"><i>(' + esc(e.amLich) + ')</i></p>' : '') +
-      '<p class="place">' + esc(e.diaDiem) + '</p><p class="muted">' + esc(e.diaChi) + '</p>' +
+      (e.amLich ? '<p class="muted"><i>(' + et(e.amLich) + ')</i></p>' : '') +
+      '<p class="place">' + et(e.diaDiem) + '</p><p class="muted">' + addr(e.diaChi) + '</p>' +
       (e.banDo ? '<a class="btn outline" target="_blank" rel="noopener" href="' + esc(e.banDo) + '">Xem bản đồ</a>' : '') + '</div>';
   }).join('');
 
@@ -145,17 +172,17 @@
       el.style.transform = 'translateX(' + (d * 62) + '%) scale(' + (a ? .78 : 1) + ')';
       el.style.zIndex = 10 - a;
       el.style.opacity = a > 2 ? 0 : 1;
-      el.style.filter = a ? 'brightness(.65)' : 'none';
+      el.classList.toggle('dim', a > 0);
       el.style.pointerEvents = a > 1 ? 'none' : 'auto';
     });
     $('#carCount').textContent = n ? (idx + 1) + ' / ' + n : '';
   }
   function go(i) { if (!photos.length) return; idx = (i + photos.length) % photos.length; layout(); restart(); }
-  function restart() { clearInterval(timer); if (photos.length > 1) timer = setInterval(function () { go(idx + 1); }, 4000); }
+  function restart() { clearInterval(timer); if (photos.length > 1) timer = setInterval(function () { if (!$('#albumSec').classList.contains('paused')) go(idx + 1); }, 4000); }
   function renderGallery(list) {
     photos = list; idx = 0;
     $('#gallery').innerHTML = list.length
-      ? list.map(function (src, i) { return '<div class="slide" data-i="' + i + '"><img loading="lazy" src="' + esc(src) + '" alt="Ảnh cưới ' + (i + 1) + '"></div>'; }).join('')
+      ? list.map(function (src, i) { return '<div class="slide" data-i="' + i + '"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt="Ảnh cưới ' + (i + 1) + '"></div>'; }).join('')
       : '<p class="empty">Album đang được cập nhật…</p>';
     if (!list.length) { $('#gallery').style.height = 'auto'; document.querySelector('.car-nav').style.display = 'none'; }
     layout(); restart();
@@ -268,6 +295,14 @@
   }, { threshold: .15 }) : null;
   document.querySelectorAll('.sec').forEach(function (el) { el.classList.add('reveal'); });
   document.querySelectorAll('.reveal, [data-anim]').forEach(function (el) { io ? io.observe(el) : el.classList.add('show'); });
+
+  // Tạm dừng hiệu ứng của phần đang khuất màn hình: máy chỉ vẽ phần khách đang xem, lướt mượt hơn
+  if ('IntersectionObserver' in window) {
+    var po = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.classList.toggle('paused', !en.isIntersecting); });
+    }, { rootMargin: '150px 0px' });
+    document.querySelectorAll('.hero, .sec').forEach(function (el) { po.observe(el); });
+  }
 
   // Cánh hoa rơi nhẹ liên tục
   function petals() {

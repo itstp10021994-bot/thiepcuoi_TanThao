@@ -1,8 +1,8 @@
 :root{--red:#8c1022;--red2:#6e0b1a;--red3:#a3192e;--cream:#f7e6c8;--gold:#e0bf86;--text:#f7e6c8;--muted:#e3c9a6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Be Vietnam Pro",sans-serif;font-weight:300;color:var(--text);line-height:1.7;overflow-x:hidden;
-  background:var(--red) radial-gradient(ellipse at top,rgba(255,255,255,.06),transparent 60%) fixed}
+body{font-family:"Be Vietnam Pro",sans-serif;font-weight:300;color:var(--text);line-height:1.7;
+  background:var(--red)}  /* nền một màu: nhẹ nhất khi lướt */
 body.locked{overflow:hidden}
 .script{font-family:"Dancing Script",cursive;color:var(--gold);font-weight:700}
 .small-caps{text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;color:var(--muted)}
@@ -288,3 +288,23 @@ html.locked,body.locked{overflow:hidden}
 .avatar{animation:avfloat 4s ease-in-out infinite;box-shadow:0 12px 30px rgba(0,0,0,.35),0 0 0 4px rgba(110,11,26,.8),0 0 0 6px rgba(224,191,134,.6)}
 .song-hy{animation:none}
 .hero-bg{will-change:transform}
+
+/* ===== Lướt mượt như mạng xã hội ===== */
+/* Phần khuất màn hình: dừng mọi hiệu ứng lặp */
+.paused,.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+/* Ảnh album bên cạnh tối đi bằng lớp phủ (nhẹ hơn bộ lọc độ sáng) */
+.carousel .slide{will-change:transform}
+.carousel .slide::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s;pointer-events:none}
+.carousel .slide.dim::after{opacity:.35}
+/* Lớp màu ảnh bìa: bỏ chế độ hòa trộn (tốn sức vẽ khi ảnh chuyển động) */
+.arch-warm{mix-blend-mode:normal;background:radial-gradient(ellipse at 50% 30%,rgba(255,210,170,.12),transparent 55%),linear-gradient(180deg,rgba(150,25,50,.28),rgba(150,25,50,0) 38%,rgba(110,11,26,0) 65%,rgba(90,6,20,.42))}
+.petal{will-change:transform}
+
+/* ===== Không để chữ rớt dòng vô nghĩa ===== */
+.nw{white-space:nowrap}
+.invite-text,.small-caps,.muted,.event p,.fam p,.title-box,.thanks{text-wrap:balance}
+.name{white-space:nowrap;font-size:clamp(1.05rem,5vw,1.7rem)}
+.guest,.big-guest,.hero .big,.cover-card h1{white-space:nowrap}
+.cover-card h1{font-size:clamp(2.2rem,11vw,2.8rem)}
+.big-guest{font-size:clamp(1.2rem,6vw,1.6rem)}
+.couple figure{flex:1 1 0;min-width:0}

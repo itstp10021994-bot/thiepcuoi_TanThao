@@ -7,7 +7,7 @@
   --cream:#5b463b; --gold:#b8955a; --text:#5b463b; --muted:#8c776b;
   --rose:#d9a5a0; --rose2:#f4dcd6; --sage:#a9b79a; --line:rgba(184,149,90,.45);
   font-family:"Cormorant Garamond","Playfair Display",serif;font-weight:500;font-size:1.08rem;color:var(--text);
-  background:var(--red) radial-gradient(ellipse at top,rgba(244,220,214,.45),transparent 60%) fixed;
+  background:var(--red);
 }
 .theme-nhagai .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
 .theme-nhagai .amp{color:var(--rose)}
@@ -105,3 +105,10 @@
 .theme-nhagai .arch{animation:none}
 .theme-nhagai .arch::after{box-shadow:0 0 50px rgba(244,220,214,.95)}
 .theme-nhagai .avatar{box-shadow:0 14px 30px rgba(120,90,60,.18)}
+/* Số dùng font Montserrat, nét rõ, không nhìn nhầm "11" thành "II" */
+.theme-nhagai .event .time{font-family:"Montserrat",sans-serif;font-weight:300;font-size:2.4rem;letter-spacing:.1em}
+.theme-nhagai .countdown b{font-family:"Montserrat",sans-serif;font-weight:300;font-size:1.8rem}
+.theme-nhagai .event > div:not(.time){font-family:"Montserrat",sans-serif;font-weight:400;font-size:.95rem;letter-spacing:.04em}
+.theme-nhagai{font-variant-numeric:lining-nums}
+.theme-nhagai .name{font-size:clamp(1.05rem,5.2vw,2rem)}
+.theme-nhagai .big-guest{font-size:clamp(1.5rem,7.4vw,2.1rem)}
