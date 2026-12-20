@@ -8,6 +8,7 @@ window.THIEP = {
   /* ================= HAI THIỆP RIÊNG =================
      - Thiệp nhà trai: link chính  (…/)
      - Thiệp báo hỷ:  link …/bao-hy/
+     - Thiệp nhà gái: link …/nha-gai/
      Mỗi thiệp có tên thiệp, ngày giờ đếm ngược, lời mời và sự kiện riêng.
      "banDo": dán link Google Maps. Ngày giờ dạng NĂM-THÁNG-NGÀYTGIỜ:PHÚT */
   thiepNhaTrai: {
@@ -51,6 +52,34 @@ window.THIEP = {
       }
     ]
   },
+
+  /* Thiệp nhà gái (link …/nha-gai/): tông ngà – hồng phấn, không có hộp mừng cưới,
+     nhà gái ghi bên trái, tên cô dâu đứng trước */
+  thiepNhaGai: {
+    tenThiep: "Thiệp mời Vu Quy",
+    video: "video/nha-gai.mp4",
+    anhVideo: "anh/video-poster-nha-gai.jpg",
+    anhChuRe: "anh/chu-re-nha-gai.jpg",       // chân dung chú rể nền sáng cho hợp tông
+    nhacNen: "anh/nhac-nha-gai.mp3",  // bài "Cưới Nhau Đi (Yes I Do)"
+    mungCuoi: [],                      // không hiện hộp mừng cưới
+    tieuDe: "Thư mời",
+    baoTin: "Trân trọng báo tin lễ vu quy của",
+    ngayCuoi: "2027-01-10T11:00",
+    ngayAmLich: "Nhằm ngày 03 tháng 12 năm Bính Ngọ",
+    loiMoi: "Trân trọng kính mời đến dự Lễ Vu Quy và chung vui cùng gia đình chúng tôi",
+    suKien: [
+      {
+        ten: "Lễ Vu Quy",
+        gio: "11:00",
+        ngay: "2027-01-10",
+        amLich: "Nhằm ngày 03 tháng 12 năm Bính Ngọ",
+        diaDiem: "Tại tư gia nhà gái",
+        diaChi: "Ấp Bồn Xăng, Xã Lộc Quang, TP Đồng Nai",
+        banDo: "https://www.google.com/maps/search/?api=1&query=11.835616111755371,106.70668029785156"
+      }
+    ]
+  },
+
   // Tên cô dâu chú rể
   chuRe: "Thảo",
   coDau: "Huyền",

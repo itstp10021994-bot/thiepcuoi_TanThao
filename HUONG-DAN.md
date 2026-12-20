@@ -31,11 +31,13 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 - Muốn xóa ảnh album: mở ảnh trên GitHub → nút **…** → **Delete file**.
 - Nên nén ảnh dưới ~1MB/ảnh (dùng tinypng.com hoặc squoosh.app) để khách mở nhanh.
 
-## 4. Gửi cho khách — có 2 thiệp riêng
+## 4. Gửi cho khách — có 3 thiệp riêng
 | Thiệp | Link (GitHub Pages) | Link (Vercel) |
 |---|---|---|
 | Thiệp nhà trai (Lễ Thành Hôn 17/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/` | `https://<tên-dự-án>.vercel.app/` |
 | Thiệp báo hỷ (Tiệc 24/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/bao-hy/` | `https://<tên-dự-án>.vercel.app/bao-hy/` |
+| Thiệp nhà gái (Lễ Vu Quy 10/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/nha-gai/` | `https://<tên-dự-án>.vercel.app/nha-gai/` |
 
-Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai` và `thiepBaoHy`.
-Ảnh, tên, gia đình, album, mừng cưới, nhạc dùng chung cho cả 2 thiệp.
+Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai`, `thiepBaoHy` và `thiepNhaGai`.
+Ảnh, tên, gia đình, album dùng chung. Thiệp nhà gái có giao diện riêng (tông ngà – hồng phấn, file `nha-gai.css`),
+nhạc riêng `anh/nhac-nha-gai.mp3`, video riêng `video/nha-gai.mp4`, không có hộp mừng cưới, nhà gái ghi bên trái.

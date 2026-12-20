@@ -1,0 +1,102 @@
+/* =====================================================================
+   GIAO DIỆN THIỆP NHÀ GÁI — tông ngà, hồng phấn, vàng champagne
+   Chỉ áp dụng khi <body class="theme-nhagai"> (trang /nha-gai/)
+   ===================================================================== */
+.theme-nhagai{
+  --red:#fbf6ef; --red2:#fffdf9; --red3:#f5ebe1;
+  --cream:#5b463b; --gold:#b8955a; --text:#5b463b; --muted:#8c776b;
+  --rose:#d9a5a0; --rose2:#f4dcd6; --sage:#a9b79a; --line:rgba(184,149,90,.45);
+  font-family:"Cormorant Garamond","Playfair Display",serif;font-weight:500;font-size:1.08rem;color:var(--text);
+  background:var(--red) radial-gradient(ellipse at top,rgba(244,220,214,.45),transparent 60%) fixed;
+}
+.theme-nhagai .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+.theme-nhagai .amp{color:var(--rose)}
+.theme-nhagai .small-caps{font-family:"Montserrat",sans-serif;font-weight:300;font-size:.7rem;letter-spacing:.32em;color:var(--muted)}
+.theme-nhagai .small-caps.light{color:var(--muted)}
+.theme-nhagai .muted{color:var(--muted)}
+.theme-nhagai .btn{font-family:"Montserrat",sans-serif;font-weight:400;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(135deg,#d8b97f,#b8955a);color:#fff;border:0;box-shadow:0 6px 16px rgba(184,149,90,.3)}
+.theme-nhagai .btn.outline{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.theme-nhagai #openBtn{animation:pulseng 2s ease-in-out infinite}
+@keyframes pulseng{0%,100%{box-shadow:0 0 0 0 rgba(184,149,90,.45)}50%{box-shadow:0 0 0 12px rgba(184,149,90,0)}}
+
+/* Tiêu đề: chữ mảnh, khung nét đôi thanh mảnh */
+.theme-nhagai .title-box{font-family:"Cormorant Garamond",serif;font-weight:600;letter-spacing:.2em;font-size:clamp(1.1rem,4.6vw,1.4rem);
+  color:var(--cream);background:transparent;border:1px solid var(--line);border-radius:2px;padding:.5rem 1.8rem;
+  box-shadow:0 0 0 4px var(--red),0 0 0 5px rgba(184,149,90,.25)}
+.theme-nhagai .title-box::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent)}
+.theme-nhagai .sec{position:relative}
+
+/* Màn mở thiệp */
+.theme-nhagai .door{background:var(--pattern) repeat,linear-gradient(160deg,#fffaf3,#f3e7da);background-size:120px,auto;border-color:var(--line)}
+.theme-nhagai .door.left{border-right:1px solid var(--gold)}.theme-nhagai .door.right{border-left:1px solid var(--gold)}
+.theme-nhagai .door::after{background:var(--rose2);box-shadow:0 0 0 1px var(--gold),0 0 0 5px rgba(184,149,90,.15)}
+.theme-nhagai .cover-card{background:#fffdf9;border:1px solid var(--line);outline:1px solid rgba(184,149,90,.25);outline-offset:7px;border-radius:200px 200px 6px 6px;
+  padding:3rem 1.6rem 2.2rem;box-shadow:0 20px 50px rgba(120,90,60,.15)}
+.theme-nhagai .cover-card h1{font-size:clamp(2.5rem,12vw,3.4rem);font-weight:400;white-space:nowrap}
+.theme-nhagai .guest{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--cream)}
+.theme-nhagai .to-label{color:var(--muted)}
+
+/* Ảnh bìa */
+.theme-nhagai .hero{background:var(--pattern) repeat,radial-gradient(ellipse at 50% 38%,#fff 0,#fbf3ea 50%,#f1e2d5 100%);background-size:120px,auto}
+.theme-nhagai .rays{background:repeating-conic-gradient(from 0deg,rgba(217,165,160,.10) 0deg 4deg,transparent 4deg 14deg)}
+.theme-nhagai .arch{padding:6px;background:linear-gradient(160deg,#ead7b0,#c9a96e 45%,#efe0c0 60%,#b8955a);
+  box-shadow:0 0 0 8px #fffaf3,0 0 0 9px rgba(184,149,90,.5),0 25px 50px rgba(120,90,60,.22);animation:archng 5s ease-in-out infinite}
+@keyframes archng{50%{box-shadow:0 0 0 8px #fffaf3,0 0 0 9px rgba(184,149,90,.8),0 0 50px rgba(244,220,214,.9),0 25px 50px rgba(120,90,60,.22)}}
+.theme-nhagai .arch-photo{background:#f3e7da;box-shadow:none}
+.theme-nhagai .arch-warm{background:radial-gradient(ellipse at 50% 25%,rgba(255,240,235,.25),transparent 60%),linear-gradient(180deg,rgba(255,230,225,.18),transparent 40%,transparent 75%,rgba(244,220,214,.35));mix-blend-mode:normal}
+.theme-nhagai .twinkle{color:#d8b97f;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.theme-nhagai .hero .big{color:var(--gold);font-weight:400;text-shadow:0 2px 12px rgba(255,255,255,.9)}
+.theme-nhagai .hero-date{font-family:"Montserrat",sans-serif;font-weight:300;color:var(--cream);font-size:1.05rem;letter-spacing:.35em}
+.theme-nhagai .song-hy.mono{font-family:"Great Vibes",cursive;font-size:2.4rem;color:var(--rose);text-shadow:none;animation:none;letter-spacing:.05em}
+.theme-nhagai .hero .corner{opacity:.95}
+
+/* Nội dung */
+.theme-nhagai .fam h3{font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--gold);letter-spacing:.25em}
+.theme-nhagai .fam p{font-size:1.1rem}
+.theme-nhagai .avatar{border:1px solid var(--gold);border-radius:200px 200px 8px 8px;padding:5px;background:#fffdf9;animation:avfloat 5s ease-in-out infinite}
+.theme-nhagai .couple figure:nth-child(3) .avatar{animation-delay:-2.5s}
+.theme-nhagai .avatar{box-shadow:0 14px 30px rgba(120,90,60,.18)}
+.theme-nhagai .role{font-family:"Montserrat",sans-serif;font-weight:300;font-size:.68rem;letter-spacing:.3em}
+.theme-nhagai .name{font-size:2rem;line-height:1.2}
+.theme-nhagai .heart{color:var(--rose);font-size:1.6rem}
+.theme-nhagai .invite-text{font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--cream)}
+.theme-nhagai .big-guest{font-family:"Great Vibes",cursive;font-weight:400;font-size:2.1rem;color:var(--gold)}
+
+.theme-nhagai .countdown div{background:#fffdf9;border:1px solid var(--line);border-radius:100px 100px 6px 6px;box-shadow:0 8px 20px rgba(120,90,60,.08)}
+.theme-nhagai .countdown b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.1rem;color:var(--gold)}
+.theme-nhagai .countdown span{font-family:"Montserrat",sans-serif;font-weight:300;font-size:.62rem;letter-spacing:.2em}
+
+.theme-nhagai .event{position:relative;background:#fffdf9;border:1px solid var(--line);border-radius:4px;padding:2.4rem 1.4rem 2rem;
+  box-shadow:0 0 0 6px #fffdf9,0 0 0 7px rgba(184,149,90,.25),0 18px 40px rgba(120,90,60,.1);max-width:440px;margin:0 auto;width:100%}
+.theme-nhagai .events{grid-template-columns:1fr}
+.theme-nhagai .event h3{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:2.4rem;color:var(--gold)}
+.theme-nhagai .event .time{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2.6rem;color:var(--cream);letter-spacing:.08em}
+.theme-nhagai .event .place{font-weight:700;font-size:1.15rem}
+.theme-nhagai .event:hover{box-shadow:0 0 0 6px #fffdf9,0 0 0 7px rgba(184,149,90,.4),0 22px 44px rgba(120,90,60,.16)}
+
+.theme-nhagai .carousel .slide,.theme-nhagai .video-wrap{border:1px solid var(--gold);box-shadow:0 0 0 5px #fffdf9,0 0 0 6px rgba(184,149,90,.3),0 16px 34px rgba(120,90,60,.2);border-radius:6px}
+.theme-nhagai .carousel .slide{background:#f3e7da}
+.theme-nhagai .car-btn{color:var(--gold);border:1px solid var(--line)}
+.theme-nhagai .video-play{background:rgba(255,253,249,.9);color:var(--gold);border:1px solid var(--gold)}
+.theme-nhagai .thanks{font-size:3.4rem;font-weight:400}
+
+.theme-nhagai .lightbox{background:rgba(40,28,22,.92)}
+.theme-nhagai .music{background:#fffdf9;color:var(--gold);border:1px solid var(--gold);box-shadow:0 6px 16px rgba(120,90,60,.2)}
+.theme-nhagai .petal{color:#e8b9b3;opacity:.7}
+.theme-nhagai .petal:nth-child(3n){color:#d8b97f}
+.theme-nhagai .petal:nth-child(4n){color:#b7c4a8}
+.theme-nhagai .sparkle{color:#d8b97f}
+
+/* Máy tính */
+@media (min-width:900px){
+  body.theme-nhagai{background:#f3e9de var(--pattern) repeat fixed;background-size:120px}
+  body.theme-nhagai::before{background:radial-gradient(ellipse at center,rgba(255,255,255,0) 35%,rgba(200,170,140,.25) 100%)}
+  .theme-nhagai main{background:#fbf6ef radial-gradient(ellipse at top,rgba(244,220,214,.5),transparent 50%);border:1px solid var(--line);
+    outline:1px solid rgba(184,149,90,.25);outline-offset:10px;border-radius:300px 300px 10px 10px;box-shadow:0 30px 80px rgba(120,90,60,.18)}
+  .theme-nhagai .hero{padding-top:130px}
+}
+@media (min-width:1150px){
+  .theme-nhagai .medal{border:1px solid var(--gold);background:#fffdf9;box-shadow:0 0 0 8px rgba(255,253,249,.9),0 0 0 9px rgba(184,149,90,.4),0 10px 40px rgba(120,90,60,.12)}
+  .theme-nhagai .medal span{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(1.9rem,2.8vw,2.7rem);animation:none;white-space:nowrap}
+}

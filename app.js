@@ -1,9 +1,24 @@
 (function () {
   // Chọn thiệp: trang /bao-hy/ (hoặc link có #bao-hy) là thiệp báo hỷ, còn lại là thiệp nhà trai
   var BASE = window.THIEP || {};
-  var LOAI = window.LOAI_THIEP || (location.hash === '#bao-hy' ? 'baoHy' : 'nhaTrai');
-  var T = Object.assign({}, BASE, LOAI === 'baoHy' ? BASE.thiepBaoHy : BASE.thiepNhaTrai);
-  T.tieuDeSuKien = LOAI === 'baoHy' ? 'Thông tin tiệc báo hỷ' : 'Thông tin lễ cưới';
+  // Trang /nha-gai/ (hoặc #nha-gai) là thiệp nhà gái
+  var LOAI = window.LOAI_THIEP || ({ '#bao-hy': 'baoHy', '#nha-gai': 'nhaGai' })[location.hash] || 'nhaTrai';
+  var T = Object.assign({}, BASE, ({ baoHy: BASE.thiepBaoHy, nhaGai: BASE.thiepNhaGai })[LOAI] || BASE.thiepNhaTrai);
+  T.tieuDeSuKien = ({ baoHy: 'Thông tin tiệc báo hỷ', nhaGai: 'Thông tin lễ vu quy' })[LOAI] || 'Thông tin lễ cưới';
+  var NHA_GAI = LOAI === 'nhaGai';
+  if (NHA_GAI) {
+    document.body.classList.add('theme-nhagai');
+    // Nhà gái bên trái, cô dâu bên trái, tên cô dâu đứng trước
+    var swap = function (a, b) { if (a && b) { var t = document.createElement('i'); a.before(t); b.before(a); t.replaceWith(b); } };
+    var fams = document.querySelectorAll('.families .fam'); swap(fams[0], fams[1]);
+    var figs = document.querySelectorAll('.couple figure'); swap(figs[0], figs[1]);
+    document.querySelectorAll('.families .fam, .couple figure').forEach(function (el) {
+      var a = el.getAttribute('data-anim'); el.setAttribute('data-anim', a === 'left' ? 'right' : 'left');
+    });
+    document.querySelectorAll('[data-k="chuRe"]').forEach(function (r) { swap(r, r.parentNode.querySelector('[data-k="coDau"]')); });
+    document.querySelectorAll('.song-hy').forEach(function (el) { el.textContent = (T.coDau || '').charAt(0) + ' ♡ ' + (T.chuRe || '').charAt(0); el.classList.add('mono'); });
+    document.querySelectorAll('.medal span').forEach(function (el) { el.textContent = (T.coDau || '').charAt(0) + '&' + (T.chuRe || '').charAt(0); });
+  }
   var $ = function (s) { return document.querySelector(s); };
   var get = function (path) { return path.split('.').reduce(function (o, k) { return o ? o[k] : ''; }, T) || ''; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
@@ -14,6 +29,7 @@
 
   // Hình vẽ trang trí
   var ART = window.HINH_VE || {};
+  if (NHA_GAI && ART.nhaGai) ART = Object.assign({}, ART, ART.nhaGai);
   document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.getAttribute('data-art')] || ''; });
   document.querySelectorAll('.title-box').forEach(function (h) {
     var d = document.createElement('div'); d.className = 'divider'; d.innerHTML = ART.divider || ''; h.insertAdjacentElement('afterend', d);
@@ -51,7 +67,7 @@
     if (v) el.textContent = v; else if (el.tagName === 'P') el.style.display = 'none';
   });
   document.querySelectorAll('[data-img]').forEach(function (el) { setImg(el, get(el.getAttribute('data-img'))); });
-  document.title = (T.tenThiep || 'Thiệp cưới') + ' ' + (T.chuRe || '') + ' & ' + (T.coDau || '');
+  document.title = (T.tenThiep || 'Thiệp cưới') + ' ' + (NHA_GAI ? T.coDau + ' & ' + T.chuRe : T.chuRe + ' & ' + T.coDau);
 
   // Ảnh bìa
   var bg = new Image();
@@ -63,7 +79,7 @@
     var arch = $('#arch'); if (!arch) return;
     var pts = [[-6, 18], [106, 14], [-8, 52], [108, 48], [4, 84], [96, 88], [50, -5], [22, -1], [78, 0], [-4, 34], [104, 70]];
     pts.forEach(function (p, i) {
-      var s = document.createElement('span'); s.className = 'twinkle'; s.textContent = i % 3 ? '✦' : '❤';
+      var s = document.createElement('span'); s.className = 'twinkle'; s.textContent = i % 3 ? '✦' : (NHA_GAI ? '✧' : '❤');
       s.style.setProperty('--x', p[0] + '%'); s.style.setProperty('--y', p[1] + '%');
       s.style.setProperty('--s', (10 + (i * 7) % 12) + 'px'); s.style.setProperty('--d', (1.8 + (i % 4) * .5) + 's'); s.style.setProperty('--dl', (i * .37) + 's');
       arch.appendChild(s);
@@ -217,6 +233,7 @@
   if (!T.video) $('#videoSec').style.display = 'none';
   else {
     vid.src = T.video;
+    if (T.anhVideo) vid.poster = T.anhVideo;
     vplay.addEventListener('click', function () { vid.play(); });
     vid.addEventListener('play', function () {
       vplay.hidden = true;
@@ -250,7 +267,7 @@
   // Cánh hoa rơi nhẹ liên tục
   function petals() {
     if (reduce) return;
-    var box = $('#petals'), sym = ['❀', '❤', '✿'];
+    var box = $('#petals'), sym = NHA_GAI ? ['❀', '✿', '❁', '•'] : ['❀', '❤', '✿'];
     function drop() {
       if (document.hidden || box.childElementCount > 18) return;
       var p = document.createElement('span');

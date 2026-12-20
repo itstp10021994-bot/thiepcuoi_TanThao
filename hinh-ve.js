@@ -82,3 +82,39 @@ window.HINH_VE = {
   <path d="M120 3c-4-6-14-5-14 3 0 6 9 11 14 16 5-5 14-10 14-16 0-8-10-9-14-3z" fill="#e0bf86"/>\
 </svg>'
 };
+
+/* Bộ hình vẽ riêng cho thiệp nhà gái: hoa hồng phấn, lá bạch đàn, nét vàng champagne */
+window.HINH_VE.nhaGai = {
+  lantern: '\
+<svg viewBox="0 0 60 130" aria-hidden="true">\
+  <line x1="30" y1="0" x2="30" y2="58" stroke="#c9a96e" stroke-width="1.2"/>\
+  <g fill="#a9b79a"><ellipse cx="21" cy="62" rx="9" ry="4" transform="rotate(-35 21 62)"/><ellipse cx="39" cy="62" rx="9" ry="4" transform="rotate(35 39 62)"/><ellipse cx="24" cy="84" rx="8" ry="3.6" transform="rotate(30 24 84)"/><ellipse cx="37" cy="86" rx="8" ry="3.6" transform="rotate(-30 37 86)"/></g>\
+  <circle cx="30" cy="72" r="13" fill="#ecc5c0"/><path d="M30 63a9 9 0 1 1-8 13M30 67a5 5 0 1 1-4 7" stroke="#d29c96" stroke-width="1.6" fill="none"/>\
+  <circle cx="21" cy="92" r="7" fill="#f4dcd6"/><circle cx="39" cy="94" r="6" fill="#ecc5c0"/>\
+  <line x1="30" y1="96" x2="30" y2="118" stroke="#c9a96e" stroke-width="1"/><circle cx="30" cy="121" r="3" fill="#c9a96e"/>\
+</svg>',
+
+  branch: '\
+<svg viewBox="0 0 200 140" aria-hidden="true">\
+  <path d="M0 8q70 6 110 44t90 60" stroke="#9aa88a" stroke-width="1.6" fill="none"/>\
+  <path d="M50 18q14 18 8 42M118 62q24 0 38-22" stroke="#9aa88a" stroke-width="1.2" fill="none"/>\
+  <g class="blossoms">\
+    <g fill="#b7c4a8" opacity=".9"><ellipse cx="22" cy="16" rx="10" ry="4.5" transform="rotate(20 22 16)"/><ellipse cx="34" cy="4" rx="9" ry="4" transform="rotate(-30 34 4)"/><ellipse cx="56" cy="38" rx="9" ry="4" transform="rotate(70 56 38)"/><ellipse cx="78" cy="22" rx="10" ry="4.5" transform="rotate(25 78 22)"/><ellipse cx="128" cy="60" rx="9" ry="4" transform="rotate(-20 128 60)"/><ellipse cx="150" cy="44" rx="9" ry="4" transform="rotate(-55 150 44)"/><ellipse cx="170" cy="100" rx="10" ry="4.5" transform="rotate(35 170 100)"/><ellipse cx="190" cy="104" rx="8" ry="3.6" transform="rotate(-10 190 104)"/></g>\
+    <g transform="translate(96 44)"><circle r="15" fill="#ecc5c0"/><path d="M0-9a9 9 0 1 1-8 13M0-4a4.5 4.5 0 1 1-4 6" stroke="#d29c96" stroke-width="1.8" fill="none"/></g>\
+    <g transform="translate(70 58)"><circle r="10" fill="#f4dcd6"/><path d="M0-6a6 6 0 1 1-5 9" stroke="#e0b3ad" stroke-width="1.5" fill="none"/></g>\
+    <g transform="translate(146 82)"><circle r="12" fill="#f4dcd6"/><path d="M0-7a7 7 0 1 1-6 10" stroke="#e0b3ad" stroke-width="1.6" fill="none"/></g>\
+    <g fill="#c9a96e"><circle cx="40" cy="30" r="2"/><circle cx="114" cy="30" r="1.6"/><circle cx="124" cy="96" r="2"/><circle cx="182" cy="84" r="1.6"/><circle cx="12" cy="30" r="1.4"/></g>\
+    <g fill="#fff"><circle cx="112" cy="70" r="3"/><circle cx="160" cy="64" r="2.6"/></g>\
+  </g>\
+</svg>',
+
+  pattern: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><g fill="none" stroke="#b8955a" stroke-opacity=".10" stroke-width="1"><path d="M60 10c12 18 12 32 0 50-12-18-12-32 0-50zM60 110c12-18 12-32 0-50-12 18-12 32 0 50zM10 60c18-12 32-12 50 0-18 12-32 12-50 0zM110 60c-18-12-32-12-50 0 18 12 32 12 50 0z"/><circle cx="60" cy="60" r="4"/><circle cx="0" cy="0" r="14"/><circle cx="120" cy="0" r="14"/><circle cx="0" cy="120" r="14"/><circle cx="120" cy="120" r="14"/></g></svg>'),
+
+  divider: '\
+<svg viewBox="0 0 240 24" aria-hidden="true">\
+  <path d="M10 12h88M142 12h88" stroke="#c9a96e" stroke-width=".9"/>\
+  <g fill="#a9b79a"><ellipse cx="106" cy="9" rx="7" ry="2.8" transform="rotate(-25 106 9)"/><ellipse cx="134" cy="9" rx="7" ry="2.8" transform="rotate(25 134 9)"/></g>\
+  <circle cx="120" cy="12" r="6" fill="#ecc5c0"/><path d="M120 8a3.6 3.6 0 1 1-3 5" stroke="#d29c96" stroke-width="1.2" fill="none"/>\
+  <circle cx="10" cy="12" r="1.8" fill="#c9a96e"/><circle cx="230" cy="12" r="1.8" fill="#c9a96e"/>\
+</svg>'
+};
