@@ -25,7 +25,7 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 | Ảnh cô dâu | `co-dau.jpg` | `anh` |
 | Mã QR mừng cưới | `qr.png` (số tài khoản sửa ở mục `mungCuoi` trong `noi-dung.js`) | `anh` |
 | Album ảnh cưới | tên bất kỳ (nên đặt 01.jpg, 02.jpg…) | `anh/album` |
-| Nhạc nền (bài "Ngày Cưới" hoặc bài bạn thích) | `nhac.mp3` — chỉ cần tải lên, thiệp tự phát. Chưa có file thì phát Canon in D | `anh` |
+| Nhạc nền (bài "I Do" – 911, dùng chung cả 3 thiệp) | `nhac.mp3` — chỉ cần tải lên, thiệp tự phát. Chưa có file thì phát Canon in D | `anh` |
 
 - Muốn thay ảnh: tải ảnh mới **trùng tên** để ghi đè.
 - Muốn xóa ảnh album: mở ảnh trên GitHub → nút **…** → **Delete file**.
@@ -40,4 +40,4 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 
 Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai`, `thiepBaoHy` và `thiepNhaGai`.
 Ảnh, tên, gia đình, album dùng chung. Thiệp nhà gái có giao diện riêng (tông ngà – hồng phấn, file `nha-gai.css`),
-nhạc riêng `anh/nhac-nha-gai.mp3`, video riêng `video/nha-gai.mp4`, không có hộp mừng cưới, nhà gái ghi bên trái.
+video riêng `video/nha-gai.mp4`, không có hộp mừng cưới, nhà gái ghi bên trái.

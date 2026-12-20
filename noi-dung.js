@@ -60,7 +60,6 @@ window.THIEP = {
     video: "video/nha-gai.mp4",
     anhVideo: "anh/video-poster-nha-gai.jpg",
     anhChuRe: "anh/chu-re-nha-gai.jpg",       // chân dung chú rể nền sáng cho hợp tông
-    nhacNen: "anh/nhac-nha-gai.mp3",  // bài "Cưới Nhau Đi (Yes I Do)"
     mungCuoi: [],                      // không hiện hộp mừng cưới
     tieuDe: "Thư mời",
     baoTin: "Trân trọng báo tin lễ vu quy của",
