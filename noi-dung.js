@@ -8,7 +8,7 @@ window.THIEP = {
   /* ================= HAI THIỆP RIÊNG =================
      - Thiệp nhà trai: link chính  (…/)
      - Thiệp báo hỷ:  link …/bao-hy/
-     - Thiệp nhà gái: link …/nha-gai/
+     - Thiệp nhà gái: link …/vuquy/
      Mỗi thiệp có tên thiệp, ngày giờ đếm ngược, lời mời và sự kiện riêng.
      "banDo": dán link Google Maps. Ngày giờ dạng NĂM-THÁNG-NGÀYTGIỜ:PHÚT */
   thiepNhaTrai: {
@@ -53,7 +53,7 @@ window.THIEP = {
     ]
   },
 
-  /* Thiệp nhà gái (link …/nha-gai/): tông ngà – hồng phấn, không có hộp mừng cưới,
+  /* Thiệp nhà gái (link …/vuquy/): tông ngà – hồng phấn, không có hộp mừng cưới,
      nhà gái ghi bên trái, tên cô dâu đứng trước */
   thiepNhaGai: {
     tenThiep: "Thiệp mời Vu Quy",

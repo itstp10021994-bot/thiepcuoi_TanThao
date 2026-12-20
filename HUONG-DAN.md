@@ -36,7 +36,7 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 |---|---|---|
 | Thiệp nhà trai (Lễ Thành Hôn 17/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/` | `https://<tên-dự-án>.vercel.app/` |
 | Thiệp báo hỷ (Tiệc 24/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/bao-hy/` | `https://<tên-dự-án>.vercel.app/bao-hy/` |
-| Thiệp nhà gái (Lễ Vu Quy 10/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/nha-gai/` | `https://<tên-dự-án>.vercel.app/nha-gai/` |
+| Thiệp nhà gái (Lễ Vu Quy 10/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/vuquy/` | `https://<tên-dự-án>.vercel.app/vuquy/` |
 
 Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai`, `thiepBaoHy` và `thiepNhaGai`.
 Ảnh, tên, gia đình, album dùng chung. Thiệp nhà gái có giao diện riêng (tông ngà – hồng phấn, file `nha-gai.css`),

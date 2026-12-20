@@ -1,8 +1,8 @@
 (function () {
   // Chọn thiệp: trang /bao-hy/ (hoặc link có #bao-hy) là thiệp báo hỷ, còn lại là thiệp nhà trai
   var BASE = window.THIEP || {};
-  // Trang /nha-gai/ (hoặc #nha-gai) là thiệp nhà gái
-  var LOAI = window.LOAI_THIEP || ({ '#bao-hy': 'baoHy', '#nha-gai': 'nhaGai' })[location.hash] || 'nhaTrai';
+  // Trang /vuquy/ (hoặc #vuquy) là thiệp nhà gái
+  var LOAI = window.LOAI_THIEP || ({ '#bao-hy': 'baoHy', '#nha-gai': 'nhaGai', '#vuquy': 'nhaGai' })[location.hash] || 'nhaTrai';
   var T = Object.assign({}, BASE, ({ baoHy: BASE.thiepBaoHy, nhaGai: BASE.thiepNhaGai })[LOAI] || BASE.thiepNhaTrai);
   T.tieuDeSuKien = ({ baoHy: 'Thông tin tiệc báo hỷ', nhaGai: 'Thông tin lễ vu quy' })[LOAI] || 'Thông tin lễ cưới';
   var NHA_GAI = LOAI === 'nhaGai';
