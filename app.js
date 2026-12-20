@@ -6,6 +6,7 @@
   var T = Object.assign({}, BASE, ({ baoHy: BASE.thiepBaoHy, nhaGai: BASE.thiepNhaGai })[LOAI] || BASE.thiepNhaTrai);
   T.tieuDeSuKien = ({ baoHy: 'Thông tin tiệc báo hỷ', nhaGai: 'Thông tin lễ vu quy' })[LOAI] || 'Thông tin lễ cưới';
   var NHA_GAI = LOAI === 'nhaGai';
+  if (LOAI === 'baoHy') document.body.classList.add('theme-baohy');
   if (NHA_GAI) {
     document.body.classList.add('theme-nhagai');
     // Nhà gái bên trái, cô dâu bên trái, tên cô dâu đứng trước
@@ -57,6 +58,7 @@
   // Hình vẽ trang trí
   var ART = window.HINH_VE || {};
   if (NHA_GAI && ART.nhaGai) ART = Object.assign({}, ART, ART.nhaGai);
+  if (LOAI === 'baoHy' && ART.baoHy) ART = Object.assign({}, ART, ART.baoHy);
   document.querySelectorAll('[data-art]').forEach(function (el) { el.innerHTML = ART[el.getAttribute('data-art')] || ''; });
   document.querySelectorAll('.title-box').forEach(function (h) {
     var d = document.createElement('div'); d.className = 'divider'; d.innerHTML = ART.divider || ''; h.insertAdjacentElement('afterend', d);

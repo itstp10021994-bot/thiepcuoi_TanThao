@@ -118,3 +118,9 @@ window.HINH_VE.nhaGai = {
   <circle cx="10" cy="12" r="1.8" fill="#c9a96e"/><circle cx="230" cy="12" r="1.8" fill="#c9a96e"/>\
 </svg>'
 };
+
+/* Bộ hình vẽ cho thiệp báo hỷ (tông xanh lục bảo – vàng): đèn lồng ngọc bích, hoa trắng ngà */
+window.HINH_VE.baoHy = {
+  lantern: window.HINH_VE.lantern.replace(/#d7263d/g, '#17594a').replace(/#a3192e/g, '#0d3b31').replace(/#ff6b7f/g, '#4f9c83'),
+  branch: window.HINH_VE.branch.replace(/#5a2a1e/g, '#9a7a44').replace(/#ffd1dc/g, '#fff4df').replace(/#ffb3c4/g, '#ecd3a0')
+};

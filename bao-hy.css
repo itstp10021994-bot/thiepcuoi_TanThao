@@ -1,0 +1,31 @@
+/* =====================================================================
+   GIAO DIỆN THIỆP BÁO HỶ — tông xanh lục bảo + vàng ánh kim, sang trọng
+   Chỉ áp dụng khi <body class="theme-baohy"> (trang /bao-hy/). Bố cục giữ nguyên.
+   ===================================================================== */
+.theme-baohy{
+  --red:#0f3b32; --red2:#0a2c25; --red3:#17594a;
+  --cream:#f4ecd8; --gold:#d8b871; --text:#f4ecd8; --muted:#cdbf9c;
+  background:var(--red);
+}
+.theme-baohy .title-box{box-shadow:0 0 0 4px var(--red2),0 0 0 5px rgba(216,184,113,.4)}
+.theme-baohy .hero{background:var(--pattern) repeat,radial-gradient(ellipse at 50% 38%,#1e6552 0,var(--red) 45%,#062019 100%);background-size:96px,auto}
+.theme-baohy .rays{background:repeating-conic-gradient(from 0deg,rgba(240,214,150,.12) 0deg 5deg,transparent 5deg 15deg)}
+.theme-baohy .arch{background:linear-gradient(160deg,#f6e2b0,#c9a45c 40%,#f3dca2 60%,#b48a40);
+  box-shadow:0 0 0 6px rgba(10,44,37,.9),0 0 0 8px rgba(216,184,113,.55),0 30px 60px rgba(0,0,0,.45)}
+.theme-baohy .arch-photo{background:var(--red2);box-shadow:inset 0 0 0 2px rgba(10,44,37,.6)}
+.theme-baohy .arch-warm{background:radial-gradient(ellipse at 50% 30%,rgba(255,236,190,.12),transparent 55%),linear-gradient(180deg,rgba(10,60,48,.25),rgba(10,60,48,0) 38%,rgba(6,32,27,0) 65%,rgba(6,32,27,.45))}
+.theme-baohy .avatar{box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 4px rgba(10,44,37,.85),0 0 0 6px rgba(216,184,113,.6)}
+.theme-baohy .lightbox{background:rgba(3,20,16,.95)}
+.theme-baohy .video-play{background:rgba(10,44,37,.88)}
+.theme-baohy .petal{color:#ecd3a0}
+.theme-baohy .petal:nth-child(3n){color:#fff4df}
+.theme-baohy .heart,.theme-baohy .amp{color:var(--gold)}
+.theme-baohy #openBtn{animation-name:pulsebh}
+@keyframes pulsebh{0%,100%{box-shadow:0 0 0 0 rgba(244,236,216,.5)}50%{box-shadow:0 0 0 12px rgba(244,236,216,0)}}
+@media (min-width:900px){
+  body.theme-baohy{background:#062019 var(--pattern) repeat fixed;background-size:96px}
+  body.theme-baohy::before{background:radial-gradient(ellipse at center,rgba(15,59,50,0) 30%,rgba(0,10,8,.6) 100%)}
+}
+@media (min-width:1150px){
+  .theme-baohy .medal{box-shadow:0 0 0 8px rgba(10,44,37,.85),0 0 0 9px rgba(216,184,113,.5),0 0 40px rgba(216,184,113,.25)}
+}

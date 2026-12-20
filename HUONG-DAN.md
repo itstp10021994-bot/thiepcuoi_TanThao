@@ -39,5 +39,6 @@ Vào thư mục **`anh`** trên GitHub → **Add file** → **Upload files** →
 | Thiệp nhà gái (Lễ Vu Quy 10/01) | `https://itstp10021994-bot.github.io/thiepcuoi_TanThao/vuquy/` | `https://<tên-dự-án>.vercel.app/vuquy/` |
 
 Sửa chữ riêng cho từng thiệp trong `noi-dung.js`, mục `thiepNhaTrai`, `thiepBaoHy` và `thiepNhaGai`.
-Ảnh, tên, gia đình, album dùng chung. Thiệp nhà gái có giao diện riêng (tông ngà – hồng phấn, file `nha-gai.css`),
+Ảnh, tên, gia đình, album dùng chung. Thiệp nhà gái có giao diện riêng (tông ngà – hồng phấn, file `nha-gai.css`); thiệp báo hỷ tông xanh lục bảo – vàng (file `bao-hy.css`).
+Thiệp nhà gái
 video riêng `video/nha-gai.mp4`, không có hộp mừng cưới, nhà gái ghi bên trái.

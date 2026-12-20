@@ -35,6 +35,8 @@ window.THIEP = {
   thiepBaoHy: {
     tenThiep: "Thiệp báo hỷ",
     video: "video/bao-hy.mp4",     // video riêng của thiệp báo hỷ (để "" để ẩn)
+    anhVideo: "anh/video-poster-bao-hy.jpg",
+    anhChuRe: "anh/chu-re-bao-hy.jpg",   // chân dung chú rể nền xanh lục bảo cho hợp tông
     tieuDe: "Báo hỷ",
     baoTin: "Trân trọng báo tin vui ngày chung đôi của",
     ngayCuoi: "2027-01-24T18:30",
