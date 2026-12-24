@@ -106,7 +106,7 @@ window.THIEP = {
 
 
   // Câu chuyện / lời nhắn ngắn (có thể để trống "")
-  loiNhan: "Cảm ơn bạn đã là một phần trong câu chuyện của chúng mình. Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng mình!",
+  loiNhan: "Xin chân thành cảm ơn Quý khách đã luôn yêu thương, quan tâm và đồng hành cùng gia đình chúng tôi. Sự hiện diện của Quý khách là niềm vinh hạnh lớn của gia đình chúng tôi!",
 
   // Ảnh chính (tải ảnh lên đúng tên này trong thư mục "anh")
   anhBia: "anh/bia.jpg",
